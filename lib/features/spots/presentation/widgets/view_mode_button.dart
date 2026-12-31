@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/view_mode_provider.dart';
 
+/// Shows both layouts side by side with the current one highlighted.
 class ViewModeButton extends StatelessWidget {
   const ViewModeButton({super.key});
 
@@ -10,10 +11,23 @@ class ViewModeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isGrid = context.watch<ViewModeProvider>().isGrid;
 
-    return IconButton(
-      onPressed: context.read<ViewModeProvider>().toggle,
-      tooltip: isGrid ? 'Show as list' : 'Show as grid',
-      icon: Icon(isGrid ? Icons.view_list_outlined : Icons.grid_view_outlined),
+    return SegmentedButton<bool>(
+      showSelectedIcon: false,
+      segments: const [
+        ButtonSegment(
+          value: false,
+          icon: Icon(Icons.view_list),
+          tooltip: 'Show as list',
+        ),
+        ButtonSegment(
+          value: true,
+          icon: Icon(Icons.grid_view),
+          tooltip: 'Show as grid',
+        ),
+      ],
+      selected: {isGrid},
+      // Only called when the other layout is picked.
+      onSelectionChanged: (_) => context.read<ViewModeProvider>().toggle(),
     );
   }
 }

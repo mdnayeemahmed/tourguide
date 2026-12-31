@@ -44,8 +44,13 @@ abstract final class AppTheme {
         color: isLight ? Colors.white : colors.surfaceContainerHigh,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: isLight ? Colors.white : colors.surfaceContainer,
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: isLight ? Colors.white : colors.surfaceContainerHigh,
+          selectedBackgroundColor: colors.primary,
+          selectedForegroundColor: colors.onPrimary,
+          side: BorderSide(color: colors.outlineVariant),
+        ),
       ),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

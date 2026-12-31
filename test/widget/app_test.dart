@@ -191,6 +191,27 @@ void main() {
     expect(removeIcon('Boga Lake'), findsOneWidget);
   });
 
+  testWidgets('Bookmark switches between list and grid', (tester) async {
+    storage.bookmarkedIds = ['boga', 'nilgiri'];
+    await openApp(tester);
+    await tester.tap(find.byTooltip('Bookmarks'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpotListCard), findsNWidgets(2));
+
+    await tester.tap(find.byTooltip('Show as grid'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpotGridCard), findsNWidgets(2));
+
+    // Tapping the layout already in use changes nothing.
+    await tester.tap(find.byTooltip('Show as grid'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpotGridCard), findsNWidgets(2));
+
+    await tester.tap(find.byTooltip('Show as list'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpotListCard), findsNWidgets(2));
+  });
+
   testWidgets('a tour lists its spots in order and opens one', (tester) async {
     await openApp(tester);
     await tester.tap(find.text('Bandarban hills'));

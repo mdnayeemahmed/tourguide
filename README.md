@@ -20,7 +20,7 @@ the app, so it works without internet.
 - **Tours:** suggested trips with their length. Opening one lists its spots in
   visiting order.
 - **What to visit:** a short row of featured spots.
-- **List and grid view:** one button switches the layout, also on the Bookmark
+- **List and grid view:** a two-part switch changes the layout, also on the Bookmark
   page, and the choice is remembered after a restart.
 - **No results:** a clear message with a button to reset the search.
 
