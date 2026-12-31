@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../shared/presentation/providers/main_nav_provider.dart';
 import '../../../shared/presentation/widgets/empty_state.dart';
 import '../../../shared/presentation/widgets/snack_bar_message.dart';
 import '../../../spots/data/models/tourist_spot.dart';
@@ -15,46 +14,50 @@ import '../providers/bookmark_provider.dart';
 class BookmarkScreen extends StatelessWidget {
   const BookmarkScreen({super.key});
 
+  static const String name = '/bookmarks';
+
   @override
   Widget build(BuildContext context) {
     final bookmarkedIds = context.watch<BookmarkProvider>().bookmarkedIds;
 
-    return SpotDataView(
-      builder: (context, provider) {
-        final spots = provider.spotsByIds(bookmarkedIds);
+    return Scaffold(
+      body: SpotDataView(
+        builder: (context, provider) {
+          final spots = provider.spotsByIds(bookmarkedIds);
 
-        return CustomScrollView(
-          slivers: [
-            const SliverAppBar(
-              pinned: true,
-              title: Text('Bookmarks'),
-              bottom: SheetEdge(),
-            ),
-            if (spots.isEmpty)
-              SliverEmptyState(
-                icon: Icons.bookmark_outline,
-                title: 'No bookmarks yet',
-                message: 'Tap the bookmark icon on a spot to save it here.',
-                actionLabel: 'Back to Home',
-                onAction: context.read<MainNavProvider>().backToHome,
-              )
-            else ...[
-              SliverToBoxAdapter(
-                child: SectionHeader(
-                  title: spots.length == 1
-                      ? '1 saved spot'
-                      : '${spots.length} saved spots',
-                  trailing: const ViewModeButton(),
+          return CustomScrollView(
+            slivers: [
+              const SliverAppBar(
+                pinned: true,
+                title: Text('Bookmarks'),
+                bottom: SheetEdge(),
+              ),
+              if (spots.isEmpty)
+                SliverEmptyState(
+                  icon: Icons.bookmark_outline,
+                  title: 'No bookmarks yet',
+                  message: 'Tap the bookmark icon on a spot to save it here.',
+                  actionLabel: 'Back to Home',
+                  onAction: () => Navigator.maybePop(context),
+                )
+              else ...[
+                SliverToBoxAdapter(
+                  child: SectionHeader(
+                    title: spots.length == 1
+                        ? '1 saved spot'
+                        : '${spots.length} saved spots',
+                    trailing: const ViewModeButton(),
+                  ),
                 ),
-              ),
-              SpotListGrid(
-                spots: spots,
-                onBookmarkTap: (spot) => _removeWithUndo(context, spot),
-              ),
+                SpotListGrid(
+                  spots: spots,
+                  onBookmarkTap: (spot) => _removeWithUndo(context, spot),
+                ),
+              ],
             ],
-          ],
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

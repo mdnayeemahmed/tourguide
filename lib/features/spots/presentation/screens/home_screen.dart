@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/asset_paths.dart';
+import '../../../bookmarks/presentation/widgets/bookmarks_button.dart';
 import '../../../shared/presentation/widgets/empty_state.dart';
 import '../providers/spot_provider.dart';
 import '../widgets/area_tile.dart';
@@ -17,6 +18,8 @@ import '../widgets/view_mode_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  static const String name = '/';
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -52,17 +55,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SpotDataView(
-      builder: (context, provider) => CustomScrollView(
-        controller: _scrollController,
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
-          _buildAppBar(context, isSearching: provider.isSearching),
-          if (provider.isSearching)
-            ..._buildSearchResults(provider)
-          else
-            ..._buildSections(provider),
-        ],
+    return Scaffold(
+      body: SpotDataView(
+        builder: (context, provider) => CustomScrollView(
+          controller: _scrollController,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            _buildAppBar(context, isSearching: provider.isSearching),
+            if (provider.isSearching)
+              ..._buildSearchResults(provider)
+            else
+              ..._buildSections(provider),
+          ],
+        ),
       ),
     );
   }
@@ -73,10 +78,18 @@ class _HomeScreenState extends State<HomeScreen> {
       preferredSize: Size.fromHeight(textHeight + 56),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: SearchField(
-          controller: _searchController,
-          onChanged: _search,
-          onClear: _clearSearch,
+        child: Row(
+          spacing: 12,
+          children: [
+            Expanded(
+              child: SearchField(
+                controller: _searchController,
+                onChanged: _search,
+                onClear: _clearSearch,
+              ),
+            ),
+            const BookmarksButton(),
+          ],
         ),
       ),
     );

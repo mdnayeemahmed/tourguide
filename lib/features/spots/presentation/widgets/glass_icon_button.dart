@@ -7,11 +7,13 @@ class GlassIconButton extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
+    this.size = 40,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onPressed;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +24,9 @@ class GlassIconButton extends StatelessWidget {
       style: IconButton.styleFrom(
         backgroundColor: Colors.black38,
         side: const BorderSide(color: Colors.white30),
-        minimumSize: const Size.square(40),
+        minimumSize: Size.square(size),
         padding: EdgeInsets.zero,
-        iconSize: 20,
+        iconSize: size / 2,
         tapTargetSize: MaterialTapTargetSize.padded,
       ),
       icon: Icon(icon),

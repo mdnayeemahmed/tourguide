@@ -3,11 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../features/bookmarks/presentation/providers/bookmark_provider.dart';
 import '../features/shared/data/repositories/preferences_repository.dart';
-import '../features/shared/presentation/providers/main_nav_provider.dart';
-import '../features/shared/presentation/screens/main_nav_holder_screen.dart';
 import '../features/spots/data/repositories/spot_repository.dart';
 import '../features/spots/presentation/providers/spot_provider.dart';
 import '../features/spots/presentation/providers/view_mode_provider.dart';
+import '../features/spots/presentation/screens/home_screen.dart';
 import 'app_theme.dart';
 import 'routes.dart';
 
@@ -34,14 +33,13 @@ class App extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => ViewModeProvider(preferencesRepository)..load(),
         ),
-        ChangeNotifierProvider(create: (_) => MainNavProvider()),
       ],
       child: MaterialApp(
         title: 'Tour Guide BD',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
-        initialRoute: MainNavHolderScreen.name,
+        initialRoute: HomeScreen.name,
         onGenerateRoute: Routes.onGenerateRoute,
       ),
     );

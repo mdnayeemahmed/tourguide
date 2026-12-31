@@ -22,7 +22,13 @@ class SpotListGrid extends StatelessWidget {
     final isGrid = context.watch<ViewModeProvider>().isGrid;
 
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      // Ends above the phone's navigation bar.
+      padding: EdgeInsets.fromLTRB(
+        16,
+        8,
+        16,
+        24 + MediaQuery.paddingOf(context).bottom,
+      ),
       sliver: isGrid ? _buildGrid() : _buildList(),
     );
   }

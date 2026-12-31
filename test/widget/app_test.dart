@@ -130,7 +130,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(removeIcon('Nilgiri'), findsOneWidget);
 
-    await tester.tap(find.text('Bookmark'));
+    await tester.tap(find.byTooltip('Bookmarks'));
     await tester.pumpAndSettle();
     expect(find.text('Nilgiri'), findsOneWidget);
     expect(find.text('Boga Lake'), findsNothing);
@@ -139,7 +139,7 @@ void main() {
   testWidgets('Undo restores a removed bookmark in its place', (tester) async {
     storage.bookmarkedIds = ['boga', 'nilgiri', 'ratargul'];
     await openApp(tester);
-    await tester.tap(find.text('Bookmark'));
+    await tester.tap(find.byTooltip('Bookmarks'));
     await tester.pumpAndSettle();
 
     await tester.tap(removeIcon('Nilgiri'));
@@ -155,7 +155,7 @@ void main() {
   testWidgets('the Undo message goes away by itself', (tester) async {
     storage.bookmarkedIds = ['boga'];
     await openApp(tester);
-    await tester.tap(find.text('Bookmark'));
+    await tester.tap(find.byTooltip('Bookmarks'));
     await tester.pumpAndSettle();
     await tester.tap(removeIcon('Boga Lake'));
     await tester.pumpAndSettle();
@@ -168,7 +168,7 @@ void main() {
 
   testWidgets('empty Bookmark page leads back to Home', (tester) async {
     await openApp(tester);
-    await tester.tap(find.text('Bookmark'));
+    await tester.tap(find.byTooltip('Bookmarks'));
     await tester.pumpAndSettle();
     expect(find.text('No bookmarks yet'), findsOneWidget);
 
