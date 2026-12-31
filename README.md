@@ -29,6 +29,8 @@ the app, so it works without internet.
 - **Visiting information:** description, best time to visit, how to get there
   and entry fee. Anything unknown is hidden instead of shown empty.
 - **What to visit here:** the things to see or do at the spot.
+- **More to visit in the area:** the other spots nearby, each opening its own
+  details.
 - **Open in map:** always at the bottom of the screen, and opens the location in
   the phone's map app.
 

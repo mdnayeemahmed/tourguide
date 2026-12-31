@@ -83,6 +83,11 @@ class SpotProvider extends ChangeNotifier {
   List<TouristSpot> spotsByIds(Iterable<String> ids) =>
       ids.map(spotById).nonNulls.toList();
 
+  /// The other spots in the same area, famous ones first.
+  List<TouristSpot> spotsNear(TouristSpot spot) => _famousFirst(
+    _spots.where((other) => other.area == spot.area && other.id != spot.id),
+  );
+
   List<TouristSpot> _filter() {
     final query = _normalize(_searchText);
     if (query.isEmpty) return _spots;
@@ -94,13 +99,15 @@ class SpotProvider extends ChangeNotifier {
         ...spot.aliases,
       ].any((text) => _normalize(text).contains(query)),
     );
-    // Two passes rather than List.sort, which does not keep the original order
-    // of equal items.
-    return [
-      ...matches.where((spot) => spot.isFamous),
-      ...matches.where((spot) => !spot.isFamous),
-    ];
+    return _famousFirst(matches);
   }
+
+  /// Two passes rather than List.sort, which does not keep the original order
+  /// of equal items.
+  static List<TouristSpot> _famousFirst(Iterable<TouristSpot> spots) => [
+    ...spots.where((spot) => spot.isFamous),
+    ...spots.where((spot) => !spot.isFamous),
+  ];
 
   static final RegExp _ignored = RegExp(r'[\s\p{P}\p{S}]', unicode: true);
 

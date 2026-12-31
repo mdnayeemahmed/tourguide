@@ -9,8 +9,11 @@ import '../providers/spot_provider.dart';
 import '../widgets/area_label.dart';
 import '../widgets/bookmark_button.dart';
 import '../widgets/glass_icon_button.dart';
+import '../widgets/horizontal_card_row.dart';
 import '../widgets/photo_gallery.dart';
+import '../widgets/section_header.dart';
 import '../widgets/sheet_edge.dart';
+import '../widgets/spot_card.dart';
 import '../widgets/spot_data_view.dart';
 
 class DetailsScreen extends StatelessWidget {
@@ -33,19 +36,36 @@ class DetailsScreen extends StatelessWidget {
           ? _MapBar(spot)
           : null,
       body: SpotDataView(
-        builder: (context, _) {
+        builder: (context, provider) {
           if (spot == null) {
             return const SafeArea(child: Center(child: Text('Spot not found')));
           }
+          final nearbySpots = provider.spotsNear(spot);
+
           return CustomScrollView(
             slivers: [
               _buildGallery(context, spot),
-              SliverSafeArea(
-                top: false,
-                sliver: SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                  sliver: SliverToBoxAdapter(child: _SpotDetails(spot)),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverToBoxAdapter(child: _SpotDetails(spot)),
+              ),
+              if (nearbySpots.isNotEmpty) ...[
+                SliverToBoxAdapter(
+                  child: SectionHeader(title: 'More to visit in ${spot.area}'),
                 ),
+                SliverToBoxAdapter(
+                  child: HorizontalCardRow(
+                    cardWidth: 200,
+                    children: [
+                      for (final nearby in nearbySpots)
+                        SpotGridCard(spot: nearby),
+                    ],
+                  ),
+                ),
+              ],
+              const SliverSafeArea(
+                top: false,
+                sliver: SliverToBoxAdapter(child: SizedBox(height: 16)),
               ),
             ],
           );
@@ -59,6 +79,7 @@ class DetailsScreen extends StatelessWidget {
       pinned: true,
       expandedHeight: 380,
       automaticallyImplyLeading: false,
+      title: _FoldedTitle(spot.name),
       leading: Center(
         child: GlassIconButton(
           icon: Icons.arrow_back,
@@ -80,7 +101,7 @@ class DetailsScreen extends StatelessWidget {
               Positioned(
                 right: 20,
                 child: Material(
-                  color: context.colors.surfaceContainerLowest,
+                  color: Theme.of(context).cardTheme.color,
                   elevation: 3,
                   shape: const CircleBorder(),
                   child: SizedBox.square(
@@ -96,6 +117,26 @@ class DetailsScreen extends StatelessWidget {
       flexibleSpace: FlexibleSpaceBar(
         background: PhotoGallery(spot: spot, bottomInset: _sheetHeight),
       ),
+    );
+  }
+}
+
+/// The spot name, shown once the photo and the title below it are scrolled away.
+class _FoldedTitle extends StatelessWidget {
+  const _FoldedTitle(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context
+        .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
+    final isFolded =
+        settings != null && settings.currentExtent <= settings.minExtent;
+
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 200),
+      child: isFolded ? Text(name) : const SizedBox.shrink(),
     );
   }
 }

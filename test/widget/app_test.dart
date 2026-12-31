@@ -225,6 +225,31 @@ void main() {
     expect(find.text('About boga'), findsOneWidget);
   });
 
+  testWidgets('Details links to the other spots in the area', (tester) async {
+    await openApp(tester);
+    await tester.tap(find.text('Nilgiri'));
+    await tester.pumpAndSettle();
+    expect(find.text('More to visit in Bandarban'), findsOneWidget);
+    expect(find.text('Ratargul Swamp Forest'), findsNothing);
+
+    await tester.tap(find.text('Boga Lake'));
+    await tester.pumpAndSettle();
+    expect(find.text('About boga'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('About nilgiri'), findsOneWidget);
+  });
+
+  testWidgets('a spot alone in its area shows no empty section', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.tap(find.text('Ratargul Swamp Forest'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('More to visit'), findsNothing);
+  });
+
   testWidgets('missing optional fields show no empty labels', (tester) async {
     await openApp(tester);
     await tester.tap(find.text('Boga Lake'));

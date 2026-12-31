@@ -99,6 +99,13 @@ void main() {
     expect(provider.status, LoadStatus.ready);
   });
 
+  test('spotsNear lists the rest of the area, famous first', () {
+    final near = provider.spotsNear(provider.spotById('nilgiri')!);
+    expect([for (final spot in near) spot.id], ['nilachal', 'boga']);
+
+    expect(provider.spotsNear(provider.spotById('inani')!), isEmpty);
+  });
+
   test('spotsByIds keeps the order and skips unknown ids', () {
     final spots = provider.spotsByIds(['inani', 'gone', 'boga']);
     expect([for (final spot in spots) spot.id], ['inani', 'boga']);
