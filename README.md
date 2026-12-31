@@ -4,13 +4,28 @@ A Flutter app for finding tourist spots in Bangladesh by name or area, reading
 the details and bookmarking the ones you want to visit. All content ships inside
 the app, so it works without internet.
 
-| Home | Grid view | Search | Details | What to visit here | Tour | Bookmarks |
-|---|---|---|---|---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Grid view](docs/screenshots/grid.png) | ![Search](docs/screenshots/search.png) | ![Details](docs/screenshots/details.png) | ![What to visit here](docs/screenshots/things_to_visit.png) | ![Tour](docs/screenshots/tour.png) | ![Bookmarks](docs/screenshots/bookmarks.png) |
+It ships with **10 spots** in **4 areas** (Bandarban, Cox's Bazar, Rangamati and
+Sylhet) and **3 suggested tours**.
+
+**Contents:** [Screenshots](#screenshots) · [Features](#features) ·
+[How to run](#how-to-run) · [Folder structure](#folder-structure) ·
+[Why Provider](#why-provider) · [Packages](#packages) · [Tests](#tests) ·
+[Photo credits](#photo-credits)
+
+## Screenshots
+
+| Home | Search | Grid view | Bookmarks |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" alt="Home screen" width="200"> | <img src="docs/screenshots/search.png" alt="Search screen" width="200"> | <img src="docs/screenshots/grid.png" alt="Grid view screen" width="200"> | <img src="docs/screenshots/bookmarks.png" alt="Bookmarks screen" width="200"> |
+
+| Spot details | What to visit here | Tour |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/details.png" alt="Spot details screen" width="200"> | <img src="docs/screenshots/things_to_visit.png" alt="What to visit here screen" width="200"> | <img src="docs/screenshots/tour.png" alt="Tour screen" width="200"> |
 
 ## Features
 
-**Home**
+### Home
+
 - **Search:** filters the tourist spots while you type, by name, area or another
   spelling. "Bandarban" and "bandorbon" give the same results, and case, spaces
   and punctuation are ignored. The search bar stays on screen while scrolling.
@@ -24,7 +39,8 @@ the app, so it works without internet.
   page, and the choice is remembered after a restart.
 - **No results:** a clear message with a button to reset the search.
 
-**Details**
+### Details
+
 - **Photo gallery:** swipe through the photos of a spot.
 - **Visiting information:** description, best time to visit, how to get there
   and entry fee. Anything unknown is hidden instead of shown empty.
@@ -35,15 +51,16 @@ the app, so it works without internet.
 - **Open in map:** always at the bottom of the screen, and opens the location in
   the phone's map app.
 
-**Bookmarks**
+### Bookmarks
+
 - **Always in reach:** a button beside the search bar opens the page and shows how
-  many spots are saved. It replaces the bottom navigation bar of the original
-  plan, leaving more room for photos.
+  many spots are saved.
 - **One tap to save:** the icon updates on every screen at once.
 - **Saved on the phone:** bookmarks remain after closing the app, newest first.
 - **Undo:** a removed bookmark can be put back in its old place.
 
-**Everywhere**
+### Everywhere
+
 - **Branded start:** a native splash screen and launcher icon.
 - **Works offline:** all content is inside the app. Only the map needs internet.
 - **Light and dark theme:** follows the phone's setting.
@@ -57,15 +74,10 @@ the app, so it works without internet.
 Built with **Flutter 3.50.3** (stable, Dart 3.14.3). Tested on Android.
 
 ```bash
+git clone https://github.com/mdnayeemahmed/tourguide.git
+cd tourguide
 flutter pub get
 flutter run
-```
-
-Run the checks:
-
-```bash
-flutter analyze
-flutter test
 ```
 
 Build the APK, written to `build/app/outputs/flutter-apk/app-release.apk`:
@@ -88,7 +100,8 @@ lib/
   app/                    App widget, theme, routes, asset paths
   features/
     spots/
-      data/               TouristSpot, Tour, SpotRepository, map launcher
+      data/               TouristSpot, ThingToVisit and Tour models,
+                          SpotRepository, map launcher
       presentation/       SpotProvider, ViewModeProvider,
                           Home, Details and Tour screens, cards
     bookmarks/
@@ -98,8 +111,11 @@ lib/
       presentation/       Empty state, image, snack bar
 assets/
   data/                   spots.json, tours.json
-  images/
+  images/                 Photos of the spots and things to visit
+docs/
+  screenshots/            Images used in this file
 test/
+  helpers/                Sample data and fake repositories
   unit/                   Search, bookmarks, view mode, preset data
   widget/                 Acceptance checklist, small screens, accessibility
 ```
@@ -132,10 +148,25 @@ widget**. Widgets never read files or preferences themselves.
 | `url_launcher` | Opening the map app |
 | `material_ui` | Flutter's Material widgets, which moved out of the SDK. `package:flutter/material.dart` is now deprecated |
 
+## Tests
+
+```bash
+flutter analyze
+flutter test
+```
+
+- **Unit tests:** search and ordering, bookmarks and Undo, the list/grid choice,
+  and the JSON files (every photo exists, every tour stop is a real spot).
+- **Widget tests:** the main user journeys, error and empty states, and layouts at
+  320 px wide with double-size text.
+
 ## Photo credits
 
 All photos come from Wikimedia Commons. They were resized and compressed for the
 app, and those versions keep the licence of the original.
+
+<details>
+<summary>Show the author and licence of each photo</summary>
 
 | File | Original | Author | Licence |
 |---|---|---|---|
@@ -174,3 +205,5 @@ app, and those versions keep the licence of the original.
 | `thing_hanging_bridge.jpg` | [Hanging Bridge at Kaptai Lake (1)](https://commons.wikimedia.org/wiki/File:Hanging_Bridge_at_Kaptai_Lake_%281%29.jpg) | Moheen Reeyad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `thing_ratargul_boat.jpg` | [Boat journey in ratargul swamp forest Sylhet, Bangladesh](https://commons.wikimedia.org/wiki/File:Boat_journey_in_ratargul_swamp_forest_Sylhet,_Bangladesh.jpg) | MoonlitFrames | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `thing_jaflong_stones.jpg` | [Stone of Jaflong](https://commons.wikimedia.org/wiki/File:Stone_of_Jaflong.jpg) | Mahjuja Islam | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+
+</details>
