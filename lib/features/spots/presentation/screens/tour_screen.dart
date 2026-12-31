@@ -34,7 +34,7 @@ class TourScreen extends StatelessWidget {
               SliverSafeArea(
                 top: false,
                 sliver: SliverPadding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                   sliver: SliverList.separated(
                     itemCount: spots.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),

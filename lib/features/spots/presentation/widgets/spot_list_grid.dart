@@ -45,28 +45,37 @@ class SpotListGrid extends StatelessWidget {
     );
   }
 
+  /// Built as rows rather than a SliverGrid, whose fixed card height would
+  /// leave a gap under short names or cut off large text.
   Widget _buildGrid() {
-    return SliverLayoutBuilder(
-      builder: (context, constraints) {
-        final cardWidth = (constraints.crossAxisExtent - _spacing) / 2;
-
-        return SliverGrid.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: _spacing,
-            mainAxisSpacing: _spacing,
-            mainAxisExtent: SpotGridCard.heightFor(context, cardWidth),
-          ),
-          itemCount: spots.length,
-          itemBuilder: (_, index) => SpotGridCard(
-            key: ValueKey(spots[index].id),
-            spot: spots[index],
-            onBookmarkTap: _bookmarkTapFor(spots[index]),
+    return SliverList.separated(
+      itemCount: (spots.length / 2).ceil(),
+      separatorBuilder: (_, _) => const SizedBox(height: _spacing),
+      itemBuilder: (_, row) {
+        final first = row * 2;
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: _spacing,
+            children: [
+              Expanded(child: _buildGridCard(spots[first])),
+              Expanded(
+                child: first + 1 < spots.length
+                    ? _buildGridCard(spots[first + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
           ),
         );
       },
     );
   }
+
+  Widget _buildGridCard(TouristSpot spot) => SpotGridCard(
+    key: ValueKey(spot.id),
+    spot: spot,
+    onBookmarkTap: _bookmarkTapFor(spot),
+  );
 
   VoidCallback? _bookmarkTapFor(TouristSpot spot) {
     final onBookmarkTap = this.onBookmarkTap;

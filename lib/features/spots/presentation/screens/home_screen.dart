@@ -160,6 +160,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: SectionHeader(
           title: count == 1 ? '1 spot found' : '$count spots found',
           trailing: const ViewModeButton(),
+          isFirst: true,
         ),
       ),
       SpotListGrid(spots: provider.results),

@@ -47,6 +47,7 @@ class BookmarkScreen extends StatelessWidget {
                         ? '1 saved spot'
                         : '${spots.length} saved spots',
                     trailing: const ViewModeButton(),
+                    isFirst: true,
                   ),
                 ),
                 SpotListGrid(

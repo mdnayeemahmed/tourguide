@@ -17,7 +17,8 @@ class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key, required this.spotId});
 
   static const String name = '/details';
-  static const double _edgeHeight = SheetEdge.height * 2;
+  static const double _sheetHeight = 28;
+  static const double _edgeHeight = _sheetHeight * 2;
 
   final String spotId;
 
@@ -73,7 +74,7 @@ class DetailsScreen extends StatelessWidget {
             children: [
               const Align(
                 alignment: Alignment.bottomCenter,
-                child: SheetEdge(),
+                child: SheetEdge(height: _sheetHeight),
               ),
               // Half on the photo, half on the page.
               Positioned(
@@ -93,7 +94,7 @@ class DetailsScreen extends StatelessWidget {
         ),
       ),
       flexibleSpace: FlexibleSpaceBar(
-        background: PhotoGallery(spot: spot, bottomInset: SheetEdge.height),
+        background: PhotoGallery(spot: spot, bottomInset: _sheetHeight),
       ),
     );
   }

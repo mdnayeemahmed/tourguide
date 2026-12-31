@@ -97,23 +97,6 @@ class SpotGridCard extends StatelessWidget {
   final VoidCallback? onBookmarkTap;
 
   static const double photoAspectRatio = 4 / 3;
-  static const double _textPadding = 12;
-
-  /// Height for a card of [width], allowing for the user's text size.
-  static double heightFor(BuildContext context, double width) {
-    final scaler = MediaQuery.textScalerOf(context);
-    double lineHeight(TextStyle? style) =>
-        scaler.scale(style?.fontSize ?? 14) * (style?.height ?? 1.5);
-
-    return _photoInset +
-        (width - _photoInset * 2) / photoAspectRatio +
-        _textPadding * 2 +
-        lineHeight(context.textTheme.titleMedium) * _SpotText.nameMaxLines +
-        _SpotText.gap +
-        lineHeight(context.textTheme.bodyMedium) +
-        4;
-  }
-
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -151,13 +134,9 @@ class SpotGridCard extends StatelessWidget {
                 ),
               ),
             ),
-            // Centred, since the card leaves room for a two-line name.
-            Expanded(
-              child: Container(
-                alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.all(_textPadding),
-                child: _SpotText(spot),
-              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: _SpotText(spot),
             ),
           ],
         ),
@@ -169,9 +148,6 @@ class SpotGridCard extends StatelessWidget {
 class _SpotText extends StatelessWidget {
   const _SpotText(this.spot);
 
-  static const int nameMaxLines = 2;
-  static const double gap = 4;
-
   final TouristSpot spot;
 
   @override
@@ -179,11 +155,11 @@ class _SpotText extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      spacing: gap,
+      spacing: 4,
       children: [
         Text(
           spot.name,
-          maxLines: nameMaxLines,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: context.textTheme.titleMedium,
         ),

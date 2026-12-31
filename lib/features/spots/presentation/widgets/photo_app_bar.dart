@@ -30,7 +30,8 @@ class PhotoAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottomHeight = (bottom?.preferredSize.height ?? 0) + SheetEdge.height;
+    final bottomHeight =
+        (bottom?.preferredSize.height ?? 0) + SheetEdge.defaultHeight;
     final textHeight = MediaQuery.textScalerOf(context).scale(96);
 
     return SliverAppBar(
