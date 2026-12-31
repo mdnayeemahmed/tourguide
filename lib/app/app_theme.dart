@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -7,38 +8,44 @@ abstract final class AppTheme {
   static final ThemeData dark = _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
+    final isLight = brightness == Brightness.light;
     final colors = ColorScheme.fromSeed(
       seedColor: AppColors.themeColor,
       brightness: brightness,
+      primary: isLight ? AppColors.themeColor : null,
+      surface: isLight ? AppColors.lightBackground : null,
     );
     return ThemeData(
       colorScheme: colors,
+      scaffoldBackgroundColor: colors.surface,
       textTheme: const TextTheme(
-        headlineSmall: TextStyle(fontWeight: FontWeight.bold),
+        headlineMedium: TextStyle(
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.5,
+        ),
+        headlineSmall: TextStyle(
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.3,
+        ),
         titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         titleMedium: TextStyle(fontWeight: FontWeight.w600),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.appBarColor,
+        foregroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
       ),
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
-        color: colors.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colors.outlineVariant),
-        ),
+        color: isLight ? Colors.white : colors.surfaceContainerHigh,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: colors.surfaceContainerHigh,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: isLight ? Colors.white : colors.surfaceContainer,
       ),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

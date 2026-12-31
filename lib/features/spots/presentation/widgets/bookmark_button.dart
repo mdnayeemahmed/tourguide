@@ -33,9 +33,15 @@ class BookmarkButton extends StatelessWidget {
       tooltip: isBookmarked
           ? 'Remove ${spot.name} from bookmarks'
           : 'Bookmark ${spot.name}',
-      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
       style: isOverPhoto
-          ? IconButton.styleFrom(backgroundColor: context.colors.surface)
+          // Drawn at 36 so it covers less of the photo. The tap area stays 48.
+          ? IconButton.styleFrom(
+              backgroundColor: context.colors.surface,
+              minimumSize: const Size.square(36),
+              padding: EdgeInsets.zero,
+              iconSize: 20,
+              tapTargetSize: MaterialTapTargetSize.padded,
+            )
           : null,
       color: context.colors.primary,
       icon: Icon(isBookmarked ? Icons.bookmark : Icons.bookmark_outline),

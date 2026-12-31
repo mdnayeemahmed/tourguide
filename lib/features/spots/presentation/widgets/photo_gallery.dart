@@ -5,9 +5,12 @@ import '../../../shared/presentation/widgets/app_asset_image.dart';
 import '../../data/models/tourist_spot.dart';
 
 class PhotoGallery extends StatefulWidget {
-  const PhotoGallery({super.key, required this.spot});
+  const PhotoGallery({super.key, required this.spot, this.bottomInset = 0});
 
   final TouristSpot spot;
+
+  /// Height covered by the page at the bottom of the photo.
+  final double bottomInset;
 
   @override
   State<PhotoGallery> createState() => _PhotoGalleryState();
@@ -33,10 +36,22 @@ class _PhotoGalleryState extends State<PhotoGallery> {
                 '${widget.spot.name}, photo ${index + 1} of ${images.length}',
           ),
         ),
+        // Keeps the white status bar icons readable.
+        const IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.center,
+                colors: [Colors.black54, Colors.transparent],
+              ),
+            ),
+          ),
+        ),
         if (images.length > 1)
           Positioned(
-            right: 16,
-            bottom: 16,
+            left: 16,
+            bottom: widget.bottomInset + 16,
             child: IgnorePointer(
               child: ExcludeSemantics(
                 child: DecoratedBox(

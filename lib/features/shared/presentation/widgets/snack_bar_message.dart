@@ -9,6 +9,12 @@ void showSnackBarMessage(
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(content: Text(message), action: action, persist: false),
+      SnackBar(
+        content: Text(message),
+        action: action,
+        // Long enough to read the message and reach the button.
+        duration: const Duration(seconds: 6),
+        persist: false,
+      ),
     );
 }

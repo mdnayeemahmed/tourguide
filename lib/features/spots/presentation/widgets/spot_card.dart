@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/app_colors.dart';
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/app_asset_image.dart';
 import '../../data/models/tourist_spot.dart';
 import '../screens/details_screen.dart';
 import 'area_label.dart';
 import 'bookmark_button.dart';
+
+/// White space around a photo inside its card.
+const double _photoInset = 8;
 
 /// A full-width row, used by the list view and the tour page.
 class SpotListCard extends StatelessWidget {
@@ -27,29 +31,58 @@ class SpotListCard extends StatelessWidget {
     return Card(
       child: InkWell(
         onTap: () => _openDetails(context, spot),
-        child: Row(
-          children: [
-            SizedBox.square(
-              dimension: 104,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Photos are wider than this square, so decode them larger.
-                  AppAssetImage(spot.coverImage, decodeWidth: 200),
-                  if (order case final order?)
-                    Positioned(top: 8, left: 8, child: _OrderBadge(order)),
-                ],
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 104,
+                margin: const EdgeInsets.all(_photoInset),
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 104),
+                  child: Stack(
+                    children: [
+                      // Photos are wider than this box, so decode them larger.
+                      Positioned.fill(
+                        child: AppAssetImage(spot.coverImage, decodeWidth: 220),
+                      ),
+                      if (order case final order?)
+                        Positioned(top: 8, left: 8, child: _OrderBadge(order)),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: _SpotText(spot),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 6,
+                    children: [
+                      _SpotText(spot),
+                      Text(
+                        spot.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.textTheme.bodySmall?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-            BookmarkButton(spot: spot, onPressed: onBookmarkTap),
-          ],
+              Center(
+                child: BookmarkButton(spot: spot, onPressed: onBookmarkTap),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -72,7 +105,8 @@ class SpotGridCard extends StatelessWidget {
     double lineHeight(TextStyle? style) =>
         scaler.scale(style?.fontSize ?? 14) * (style?.height ?? 1.5);
 
-    return width / photoAspectRatio +
+    return _photoInset +
+        (width - _photoInset * 2) / photoAspectRatio +
         _textPadding * 2 +
         lineHeight(context.textTheme.titleMedium) * _SpotText.nameMaxLines +
         _SpotText.gap +
@@ -88,27 +122,42 @@ class SpotGridCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AspectRatio(
-              aspectRatio: photoAspectRatio,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  AppAssetImage(spot.coverImage, decodeWidth: 260),
-                  Positioned(
-                    top: 4,
-                    right: 4,
-                    child: BookmarkButton(
-                      spot: spot,
-                      onPressed: onBookmarkTap,
-                      isOverPhoto: true,
-                    ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                _photoInset,
+                _photoInset,
+                _photoInset,
+                0,
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: AspectRatio(
+                  aspectRatio: photoAspectRatio,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      AppAssetImage(spot.coverImage, decodeWidth: 280),
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: BookmarkButton(
+                          spot: spot,
+                          onPressed: onBookmarkTap,
+                          isOverPhoto: true,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(_textPadding),
-              child: _SpotText(spot),
+            // Centred, since the card leaves room for a two-line name.
+            Expanded(
+              child: Container(
+                alignment: Alignment.centerLeft,
+                padding: const EdgeInsets.all(_textPadding),
+                child: _SpotText(spot),
+              ),
             ),
           ],
         ),
@@ -138,7 +187,18 @@ class _SpotText extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: context.textTheme.titleMedium,
         ),
-        AreaLabel(spot.area),
+        Row(
+          children: [
+            Expanded(child: AreaLabel(spot.area)),
+            if (spot.isFamous)
+              const Icon(
+                Icons.star,
+                size: 18,
+                color: AppColors.famousColor,
+                semanticLabel: 'Famous',
+              ),
+          ],
+        ),
       ],
     );
   }

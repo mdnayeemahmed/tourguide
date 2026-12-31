@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../app/extensions/utils_extension.dart';
+import '../widgets/photo_app_bar.dart';
 import '../widgets/spot_card.dart';
 import '../widgets/spot_data_view.dart';
 
@@ -15,30 +15,34 @@ class TourScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tour')),
       body: SpotDataView(
         builder: (context, provider) {
           final tour = provider.tourById(tourId);
-          if (tour == null) return const Center(child: Text('Tour not found'));
+          if (tour == null) {
+            return const SafeArea(child: Center(child: Text('Tour not found')));
+          }
           final spots = provider.spotsByIds(tour.spotIds);
 
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            children: [
-              Text(tour.title, style: context.textTheme.headlineSmall),
-              const SizedBox(height: 4),
-              Text(
-                '${tour.durationLabel} · ${spots.length} spots in visiting order',
-                style: context.textTheme.bodyMedium?.copyWith(
-                  color: context.colors.onSurfaceVariant,
+          return CustomScrollView(
+            slivers: [
+              PhotoAppBar(
+                image: tour.coverImage,
+                title: tour.title,
+                subtitle:
+                    '${tour.durationLabel} · ${spots.length} spots in order',
+              ),
+              SliverSafeArea(
+                top: false,
+                sliver: SliverPadding(
+                  padding: const EdgeInsets.all(16),
+                  sliver: SliverList.separated(
+                    itemCount: spots.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (_, index) =>
+                        SpotListCard(spot: spots[index], order: index + 1),
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
-              for (final (index, spot) in spots.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: SpotListCard(spot: spot, order: index + 1),
-                ),
             ],
           );
         },

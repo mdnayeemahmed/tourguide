@@ -30,7 +30,15 @@ class SliverEmptyState extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,
           children: [
-            Icon(icon, size: 64, color: context.colors.primary),
+            CircleAvatar(
+              radius: 48,
+              backgroundColor: context.colors.secondaryContainer,
+              child: Icon(
+                icon,
+                size: 44,
+                color: context.colors.onSecondaryContainer,
+              ),
+            ),
             const SizedBox(height: 8),
             Text(
               title,

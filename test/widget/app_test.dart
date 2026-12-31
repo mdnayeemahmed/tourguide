@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tourguide/app/app.dart';
 import 'package:tourguide/features/spots/data/models/tour.dart';
 import 'package:tourguide/features/spots/presentation/screens/details_screen.dart';
+import 'package:tourguide/features/spots/presentation/widgets/area_tile.dart';
 import 'package:tourguide/features/spots/presentation/widgets/spot_card.dart';
 
 import '../helpers/test_data.dart';
@@ -66,6 +67,14 @@ void main() {
     expect(nilgiri, lessThan(boga));
   });
 
+  testWidgets('tapping an area tile lists its spots', (tester) async {
+    await openApp(tester);
+    await tester.tap(find.widgetWithText(AreaTile, 'Bandarban'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 spots found'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Bandarban'), findsOneWidget);
+  });
+
   testWidgets('no match shows a message, and the button clears the search', (
     tester,
   ) async {
@@ -78,6 +87,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tourist spots'), findsOneWidget);
     expect(find.text('Paris'), findsNothing);
+  });
+
+  testWidgets('the search field keeps focus while typing and clearing', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.showKeyboard(find.byType(TextField));
+    final field = tester.state(find.byType(EditableText));
+
+    for (final text in ['b', 'ba', '']) {
+      tester.testTextInput.enterText(text);
+      await tester.pumpAndSettle();
+      expect(tester.state(find.byType(EditableText)), same(field));
+      expect(tester.testTextInput.hasAnyClients, isTrue);
+    }
+  });
+
+  testWidgets('search stays in reach at the end of the page', (tester) async {
+    await openApp(tester, size: const Size(400, 600));
+    await tester.dragFrom(const Offset(200, 450), const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Bangladesh').hitTestable(), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'nilgiri');
+    await tester.pumpAndSettle();
+    expect(find.text('1 spot found').hitTestable(), findsOneWidget);
   });
 
   testWidgets('bookmarking in Details updates Home and Bookmark', (
@@ -126,7 +161,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Undo'), findsOneWidget);
 
-    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 7));
     await tester.pumpAndSettle();
     expect(find.text('Undo'), findsNothing);
   });

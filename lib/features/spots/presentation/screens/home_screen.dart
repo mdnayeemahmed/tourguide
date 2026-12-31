@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../app/extensions/utils_extension.dart';
+import '../../../../app/asset_paths.dart';
 import '../../../shared/presentation/widgets/empty_state.dart';
 import '../providers/spot_provider.dart';
+import '../widgets/area_tile.dart';
 import '../widgets/horizontal_card_row.dart';
+import '../widgets/photo_app_bar.dart';
 import '../widgets/search_field.dart';
 import '../widgets/section_header.dart';
 import '../widgets/spot_card.dart';
@@ -22,11 +24,25 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void dispose() {
     _searchController.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _search(String text) {
+    context.read<SpotProvider>().search(text);
+    // The search field stays in reach far down the page, but the results
+    // start at the top.
+    _scrollController.jumpTo(0);
+  }
+
+  void _showArea(String area) {
+    _searchController.text = area;
+    _search(area);
   }
 
   void _clearSearch() {
@@ -36,60 +52,68 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: SpotDataView(
-        builder: (context, provider) => CustomScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          slivers: [
-            SliverToBoxAdapter(child: _buildHeader(context)),
-            if (provider.isSearching)
-              ..._buildSearchResults(provider)
-            else
-              ..._buildSections(provider),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              'Explore Bangladesh',
-              style: context.textTheme.headlineSmall,
-            ),
-          ),
-          SearchField(
-            controller: _searchController,
-            onChanged: context.read<SpotProvider>().search,
-            onClear: _clearSearch,
-          ),
+    return SpotDataView(
+      builder: (context, provider) => CustomScrollView(
+        controller: _scrollController,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          _buildAppBar(context, isSearching: provider.isSearching),
+          if (provider.isSearching)
+            ..._buildSearchResults(provider)
+          else
+            ..._buildSections(provider),
         ],
       ),
     );
   }
 
+  Widget _buildAppBar(BuildContext context, {required bool isSearching}) {
+    final textHeight = MediaQuery.textScalerOf(context).scale(24);
+    final searchBar = PreferredSize(
+      preferredSize: Size.fromHeight(textHeight + 56),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: SearchField(
+          controller: _searchController,
+          onChanged: _search,
+          onClear: _clearSearch,
+        ),
+      ),
+    );
+
+    return PhotoAppBar(
+      image: AssetPaths.homeCover,
+      title: 'Explore Bangladesh',
+      subtitle: 'Hills, beaches and forests to visit',
+      toolbarHeight: 0,
+      bottom: searchBar,
+      // Makes room for the results and the keyboard.
+      isFolded: isSearching,
+    );
+  }
+
   List<Widget> _buildSections(SpotProvider provider) {
     return [
+      SliverToBoxAdapter(
+        child: HorizontalCardRow(
+          cardWidth: 104,
+          children: [
+            for (final area in provider.areas)
+              AreaTile(area: area, onTap: () => _showArea(area)),
+          ],
+        ),
+      ),
       const SliverToBoxAdapter(child: SectionHeader(title: 'Tours')),
       SliverToBoxAdapter(
         child: HorizontalCardRow(
-          cardWidth: 240,
+          cardWidth: 280,
           children: [for (final tour in provider.tours) TourCard(tour: tour)],
         ),
       ),
       const SliverToBoxAdapter(child: SectionHeader(title: 'What to visit')),
       SliverToBoxAdapter(
         child: HorizontalCardRow(
-          cardWidth: 176,
+          cardWidth: 224,
           children: [
             for (final spot in provider.featuredSpots) SpotGridCard(spot: spot),
           ],

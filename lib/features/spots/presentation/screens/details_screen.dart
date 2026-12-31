@@ -1,27 +1,38 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/snack_bar_message.dart';
 import '../../data/map_launcher.dart';
 import '../../data/models/tourist_spot.dart';
+import '../providers/spot_provider.dart';
 import '../widgets/area_label.dart';
 import '../widgets/bookmark_button.dart';
+import '../widgets/glass_icon_button.dart';
 import '../widgets/photo_gallery.dart';
+import '../widgets/sheet_edge.dart';
 import '../widgets/spot_data_view.dart';
 
 class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key, required this.spotId});
 
   static const String name = '/details';
+  static const double _edgeHeight = SheetEdge.height * 2;
 
   final String spotId;
 
   @override
   Widget build(BuildContext context) {
+    final spot = context.select<SpotProvider, TouristSpot?>(
+      (provider) => provider.spotById(spotId),
+    );
+
     return Scaffold(
+      bottomNavigationBar: spot != null && spot.hasLocation
+          ? _MapBar(spot)
+          : null,
       body: SpotDataView(
-        builder: (context, provider) {
-          final spot = provider.spotById(spotId);
+        builder: (context, _) {
           if (spot == null) {
             return const SafeArea(child: Center(child: Text('Spot not found')));
           }
@@ -31,7 +42,7 @@ class DetailsScreen extends StatelessWidget {
               SliverSafeArea(
                 top: false,
                 sliver: SliverPadding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                   sliver: SliverToBoxAdapter(child: _SpotDetails(spot)),
                 ),
               ),
@@ -45,20 +56,45 @@ class DetailsScreen extends StatelessWidget {
   Widget _buildGallery(BuildContext context, TouristSpot spot) {
     return SliverAppBar(
       pinned: true,
-      expandedHeight: 280,
+      expandedHeight: 380,
+      automaticallyImplyLeading: false,
       leading: Center(
-        child: IconButton(
-          onPressed: () => Navigator.maybePop(context),
+        child: GlassIconButton(
+          icon: Icons.arrow_back,
           tooltip: 'Back',
-          style: IconButton.styleFrom(backgroundColor: context.colors.surface),
-          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.maybePop(context),
         ),
       ),
-      actions: [
-        BookmarkButton(spot: spot, isOverPhoto: true),
-        const SizedBox(width: 8),
-      ],
-      flexibleSpace: FlexibleSpaceBar(background: PhotoGallery(spot: spot)),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(_edgeHeight),
+        child: SizedBox(
+          height: _edgeHeight,
+          child: Stack(
+            children: [
+              const Align(
+                alignment: Alignment.bottomCenter,
+                child: SheetEdge(),
+              ),
+              // Half on the photo, half on the page.
+              Positioned(
+                right: 20,
+                child: Material(
+                  color: context.colors.surfaceContainerLowest,
+                  elevation: 3,
+                  shape: const CircleBorder(),
+                  child: SizedBox.square(
+                    dimension: _edgeHeight,
+                    child: BookmarkButton(spot: spot),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      flexibleSpace: FlexibleSpaceBar(
+        background: PhotoGallery(spot: spot, bottomInset: SheetEdge.height),
+      ),
     );
   }
 }
@@ -70,6 +106,27 @@ class _SpotDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final infoRows = [
+      if (spot.bestTime case final text?)
+        _InfoRow(
+          icon: Icons.calendar_month_outlined,
+          label: 'Best time to visit',
+          text: text,
+        ),
+      if (spot.howToGo case final text?)
+        _InfoRow(
+          icon: Icons.directions_bus_outlined,
+          label: 'How to get there',
+          text: text,
+        ),
+      if (spot.entryFee case final text?)
+        _InfoRow(
+          icon: Icons.confirmation_number_outlined,
+          label: 'Entry fee',
+          text: text,
+        ),
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 16,
@@ -82,24 +139,19 @@ class _SpotDetails extends StatelessWidget {
             AreaLabel(spot.area),
           ],
         ),
-        Text(spot.description, style: context.textTheme.bodyLarge),
-        if (spot.bestTime case final text?)
-          _InfoRow(
-            icon: Icons.calendar_month_outlined,
-            label: 'Best time to visit',
-            text: text,
+        Text('Description', style: context.textTheme.titleLarge),
+        Text(
+          spot.description,
+          style: context.textTheme.bodyLarge?.copyWith(
+            color: context.colors.onSurfaceVariant,
           ),
-        if (spot.howToGo case final text?)
-          _InfoRow(
-            icon: Icons.directions_bus_outlined,
-            label: 'How to get there',
-            text: text,
-          ),
-        if (spot.entryFee case final text?)
-          _InfoRow(
-            icon: Icons.confirmation_number_outlined,
-            label: 'Entry fee',
-            text: text,
+        ),
+        if (infoRows.isNotEmpty)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(spacing: 16, children: infoRows),
+            ),
           ),
         if (spot.thingsToVisit.isNotEmpty) ...[
           Text('What to visit here', style: context.textTheme.titleLarge),
@@ -119,19 +171,31 @@ class _SpotDetails extends StatelessWidget {
               ],
             ),
         ],
-        if (spot.hasLocation)
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: () => _openMap(context),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
-              icon: const Icon(Icons.map_outlined),
-              label: const Text('Open in map'),
-            ),
-          ),
       ],
+    );
+  }
+}
+
+/// Stays at the bottom so the map is always one tap away.
+class _MapBar extends StatelessWidget {
+  const _MapBar(this.spot);
+
+  final TouristSpot spot;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: FilledButton.icon(
+          onPressed: () => _openMap(context),
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+          icon: const Icon(Icons.map_outlined),
+          label: const Text('Open in map'),
+        ),
+      ),
     );
   }
 
@@ -156,7 +220,18 @@ class _InfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 12,
       children: [
-        Icon(icon, color: context.colors.primary),
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: context.colors.secondaryContainer,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(
+            icon,
+            size: 24,
+            color: context.colors.onSecondaryContainer,
+          ),
+        ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
