@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tourguide/app/app.dart';
+import 'package:tourguide/features/spots/data/models/thing_to_visit.dart';
 import 'package:tourguide/features/spots/data/models/tour.dart';
 import 'package:tourguide/features/spots/data/models/tourist_spot.dart';
+import 'package:tourguide/features/spots/presentation/widgets/thing_card.dart';
 
 import '../helpers/test_data.dart';
 
@@ -14,7 +16,13 @@ void main() {
     area: 'Moulvibazar and Sylhet',
     description: 'A freshwater swamp forest near Sylhet.',
     images: ['assets/images/missing.jpg', 'assets/images/missing.jpg'],
-    thingsToVisit: ['Boat ride through the flooded trees'],
+    thingsToVisit: [
+      ThingToVisit(
+        name: 'Boat ride through the flooded trees',
+        description: 'Small boats pass quietly between the trees.',
+        image: 'assets/images/missing.jpg',
+      ),
+    ],
     bestTime: 'July to October, when the forest is flooded',
     howToGo: 'Take an auto-rickshaw from Sylhet to the boat landing.',
     entryFee: 'Paid at the boat landing. Fees differ by visitor type.',
@@ -78,7 +86,16 @@ void main() {
         for (final (route, id) in [('/tour', 'tour'), ('/details', 'long')]) {
           navigator.pushNamed(route, arguments: id);
           await tester.pumpAndSettle();
-          await tester.dragFrom(const Offset(160, 500), const Offset(0, -3000));
+          final thing = find.byType(ThingCard);
+          if (thing.evaluate().isNotEmpty) {
+            await tester.ensureVisible(thing);
+            await tester.pumpAndSettle();
+            await tester.tap(thing);
+            await tester.pumpAndSettle();
+            navigator.pop();
+            await tester.pumpAndSettle();
+          }
+          await tester.dragFrom(const Offset(160, 400), const Offset(0, -3000));
           await tester.pumpAndSettle();
           navigator.pop();
           await tester.pumpAndSettle();

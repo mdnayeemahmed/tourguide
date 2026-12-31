@@ -1,4 +1,5 @@
 import 'package:tourguide/features/shared/data/repositories/preferences_repository.dart';
+import 'package:tourguide/features/spots/data/models/thing_to_visit.dart';
 import 'package:tourguide/features/spots/data/models/tour.dart';
 import 'package:tourguide/features/spots/data/models/tourist_spot.dart';
 import 'package:tourguide/features/spots/data/repositories/spot_repository.dart';
@@ -8,6 +9,7 @@ TouristSpot buildSpot(
   String? name,
   String area = 'Sylhet',
   List<String> aliases = const [],
+  List<ThingToVisit> thingsToVisit = const [],
   bool isFamous = false,
 }) => TouristSpot(
   id: id,
@@ -16,6 +18,7 @@ TouristSpot buildSpot(
   description: 'About $id',
   images: const ['assets/images/missing.jpg'],
   aliases: aliases,
+  thingsToVisit: thingsToVisit,
   isFamous: isFamous,
 );
 

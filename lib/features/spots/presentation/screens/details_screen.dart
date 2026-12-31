@@ -15,6 +15,7 @@ import '../widgets/section_header.dart';
 import '../widgets/sheet_edge.dart';
 import '../widgets/spot_card.dart';
 import '../widgets/spot_data_view.dart';
+import '../widgets/thing_card.dart';
 
 class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key, required this.spotId});
@@ -197,21 +198,7 @@ class _SpotDetails extends StatelessWidget {
           ),
         if (spot.thingsToVisit.isNotEmpty) ...[
           Text('What to visit here', style: context.textTheme.titleLarge),
-          for (final thing in spot.thingsToVisit)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                Icon(
-                  Icons.check_circle_outline,
-                  size: 20,
-                  color: context.colors.primary,
-                ),
-                Expanded(
-                  child: Text(thing, style: context.textTheme.bodyLarge),
-                ),
-              ],
-            ),
+          for (final thing in spot.thingsToVisit) ThingCard(thing: thing),
         ],
       ],
     );

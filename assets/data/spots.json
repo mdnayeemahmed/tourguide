@@ -17,9 +17,21 @@
       "assets/images/nilgiri_3.jpg"
     ],
     "thingsToVisit": [
-      "Sunrise viewpoint",
-      "Sea of clouds in the early morning",
-      "The winding Bandarban–Thanchi road"
+      {
+        "name": "Hilltop viewpoint",
+        "description": "The open top of the hill looks over ridge after ridge of the Bandarban hills. Come early in the morning for soft light and a chance of clouds below you.",
+        "image": "assets/images/nilgiri_1.jpg"
+      },
+      {
+        "name": "Nilgiri Hill Resort",
+        "description": "The resort stands right on the hilltop. Rooms are few, so book well ahead if you want to wake up to the view.",
+        "image": "assets/images/nilgiri_2.jpg"
+      },
+      {
+        "name": "Hilltop paths",
+        "description": "Easy paved paths cross the hilltop between the trees, with views of the hills on the way.",
+        "image": "assets/images/nilgiri_3.jpg"
+      }
     ],
     "bestTime": "October to March for clear views, the rainy season for clouds",
     "howToGo": "Hire a jeep from Bandarban town along the Thanchi road.",
@@ -47,9 +59,21 @@
       "assets/images/nilachal_3.jpg"
     ],
     "thingsToVisit": [
-      "Sunset viewpoint",
-      "View over Bandarban town",
-      "Morning mist in the valley"
+      {
+        "name": "Sunset viewpoint",
+        "description": "The west side of the hill is open, so you can watch the sun go down behind the ridges. Arrive a little early to find a good place.",
+        "image": "assets/images/nilachal_2.jpg"
+      },
+      {
+        "name": "View over the hills",
+        "description": "On a clear day you can see Bandarban town and the green hills that surround it from the top.",
+        "image": "assets/images/nilachal_1.jpg"
+      },
+      {
+        "name": "Morning mist",
+        "description": "Early in the morning, mist and low clouds drift past the cottages on the hillside.",
+        "image": "assets/images/nilachal_3.jpg"
+      }
     ],
     "bestTime": "October to March",
     "howToGo": "Take an auto-rickshaw or jeep from Bandarban town. It is only a few kilometres away.",
@@ -76,9 +100,21 @@
       "assets/images/boga_lake_2.jpg"
     ],
     "thingsToVisit": [
-      "The lake at dawn",
-      "The hill village on the shore",
-      "Trek towards Keokradong"
+      {
+        "name": "The lake",
+        "description": "Still water ringed by steep green hills. It is quietest early in the morning, when the hills are reflected in it.",
+        "image": "assets/images/boga_lake_1.jpg"
+      },
+      {
+        "name": "Water lilies",
+        "description": "Lily pads and reeds grow along the edge of the lake, with green hills behind them.",
+        "image": "assets/images/boga_lake_2.jpg"
+      },
+      {
+        "name": "Trek to Keokradong",
+        "description": "Boga Lake is the usual starting point for the walk to Keokradong, one of the highest peaks in Bangladesh. Trekkers often stay the night in the village by the lake and set off with a local guide.",
+        "image": "assets/images/thing_keokradong.jpg"
+      }
     ],
     "bestTime": "November to February, when the trails are dry",
     "howToGo": "Travel from Bandarban to Ruma, then continue by jeep or on foot with a registered local guide. Check the current travel permissions before you go.",
@@ -103,10 +139,21 @@
       "assets/images/coxs_bazar_beach_2.jpg"
     ],
     "thingsToVisit": [
-      "Sunset at Laboni Point",
-      "Sugandha and Kolatoli beaches",
-      "Marine Drive along the coast",
-      "Fresh seafood"
+      {
+        "name": "Sunset on the beach",
+        "description": "The beach faces west, so the sun sets into the Bay of Bengal. Crowds gather on the wet sand every evening.",
+        "image": "assets/images/coxs_bazar_beach_2.jpg"
+      },
+      {
+        "name": "Kolatoli Beach",
+        "description": "One of the busiest parts of the beach, close to most hotels, with rows of umbrellas and beach chairs.",
+        "image": "assets/images/thing_kolatoli.jpg"
+      },
+      {
+        "name": "Marine Drive",
+        "description": "A long coastal road from Cox’s Bazar towards Teknaf, with the sea on one side and hills on the other.",
+        "image": "assets/images/thing_marine_drive.jpg"
+      }
     ],
     "bestTime": "November to March",
     "howToGo": "Fly or take a direct train from Dhaka, or travel by overnight bus.",
@@ -133,9 +180,21 @@
       "assets/images/inani_beach_2.jpg"
     ],
     "thingsToVisit": [
-      "Coral stones at low tide",
-      "Quiet walks away from the crowds",
-      "Marine Drive on the way"
+      {
+        "name": "Coral stones",
+        "description": "Dark stones covered in coral and shells appear along the shore when the tide goes out. Wear shoes, as they are sharp.",
+        "image": "assets/images/thing_inani_stones.jpg"
+      },
+      {
+        "name": "Quiet shoreline",
+        "description": "Wide sand and far fewer people than the main beach, which makes it good for a long walk.",
+        "image": "assets/images/inani_beach_2.jpg"
+      },
+      {
+        "name": "Fishing boats",
+        "description": "The curved wooden boats of the local fishing families often rest on the sand.",
+        "image": "assets/images/inani_beach_1.jpg"
+      }
     ],
     "bestTime": "November to March, at low tide",
     "howToGo": "Take an auto-rickshaw or jeep south from Cox’s Bazar along Marine Drive.",
@@ -162,10 +221,21 @@
       "assets/images/saint_martins_2.jpg"
     ],
     "thingsToVisit": [
-      "Chera Dwip at low tide",
-      "Coral and clear blue water",
-      "Sunrise and sunset from the same island",
-      "Fresh coconut and seafood"
+      {
+        "name": "Chera Dwip",
+        "description": "A tiny rocky islet at the southern end, joined to the main island at low tide. Check the tide and the current rules before you go.",
+        "image": "assets/images/thing_chera_dwip.jpg"
+      },
+      {
+        "name": "Clear blue water",
+        "description": "The water around the island is some of the clearest in Bangladesh. Do not collect or step on the coral.",
+        "image": "assets/images/saint_martins_1.jpg"
+      },
+      {
+        "name": "Sunrise over the sea",
+        "description": "The island is small enough to watch the sun rise on one shore and set on the other.",
+        "image": "assets/images/thing_martin_sunrise.jpg"
+      }
     ],
     "bestTime": "Winter, when the passenger ships run",
     "howToGo": "Travel by passenger ship. Visitor numbers and overnight stays are limited to protect the island, so check the current rules and book ahead.",
@@ -192,10 +262,26 @@
       "assets/images/sajek_valley_3.jpg"
     ],
     "thingsToVisit": [
-      "Sunrise from the helipad",
-      "Konglak Hill",
-      "Ruilui Para village",
-      "Clouds in the valley"
+      {
+        "name": "The helipad",
+        "description": "The open helipad is the favourite place to watch the sun come up over the hills.",
+        "image": "assets/images/thing_sajek_helipad.jpg"
+      },
+      {
+        "name": "Konglak Hill",
+        "description": "The highest point of Sajek, reached by a short, steep walk. It has a wide view and a small village at the top.",
+        "image": "assets/images/thing_konglak.jpg"
+      },
+      {
+        "name": "Hillside cottages",
+        "description": "Wooden cottages line the ridge, many with a balcony facing the valley.",
+        "image": "assets/images/sajek_valley_2.jpg"
+      },
+      {
+        "name": "Clouds in the valley",
+        "description": "In the morning, clouds fill the valleys on both sides of the ridge.",
+        "image": "assets/images/sajek_valley_1.jpg"
+      }
     ],
     "bestTime": "September to February",
     "howToGo": "Travel to Khagrachhari, then take a jeep through Dighinala. Vehicles go up together at set times with a security escort.",
@@ -220,9 +306,21 @@
       "assets/images/kaptai_lake_2.jpg"
     ],
     "thingsToVisit": [
-      "Boat ride across the lake",
-      "Shuvolong waterfall",
-      "The hanging bridge in Rangamati"
+      {
+        "name": "Boat ride on the lake",
+        "description": "Hire a boat in Rangamati to travel between green hills, small islands and lakeside markets.",
+        "image": "assets/images/kaptai_lake_2.jpg"
+      },
+      {
+        "name": "Shuvolong by boat",
+        "description": "Green hills rise from the water around Shuvolong. Boat trips here often stop at its waterfall, which is strongest in and just after the rainy season.",
+        "image": "assets/images/thing_shuvolong.jpg"
+      },
+      {
+        "name": "Hanging bridge",
+        "description": "A footbridge between two hills over the lake in Rangamati town. It can go under water when the lake is very high.",
+        "image": "assets/images/thing_hanging_bridge.jpg"
+      }
     ],
     "bestTime": "September to January, when the water is high",
     "howToGo": "Take a bus from Chattogram to Rangamati, then hire a boat from the town.",
@@ -248,9 +346,21 @@
       "assets/images/ratargul_2.jpg"
     ],
     "thingsToVisit": [
-      "Boat ride through the flooded trees",
-      "Birds and other wildlife",
-      "Reflections on still water"
+      {
+        "name": "Boat ride through the trees",
+        "description": "A boatman paddles you between the trees, which stand in the water during the monsoon.",
+        "image": "assets/images/thing_ratargul_boat.jpg"
+      },
+      {
+        "name": "Mirror-like water",
+        "description": "On a calm day the twisted trees are reflected in the green water.",
+        "image": "assets/images/ratargul_1.jpg"
+      },
+      {
+        "name": "Life by the water",
+        "description": "Local people travel and fish by small boat on the channels around the forest.",
+        "image": "assets/images/ratargul_2.jpg"
+      }
     ],
     "bestTime": "July to October, when the forest is flooded",
     "howToGo": "Take an auto-rickshaw from Sylhet to the boat landing, then hire a small boat.",
@@ -276,10 +386,21 @@
       "assets/images/jaflong_2.jpg"
     ],
     "thingsToVisit": [
-      "The stony bed of the Piyain River",
-      "Views of the Meghalaya hills",
-      "Tea gardens nearby",
-      "Boat ride to the zero point"
+      {
+        "name": "Piyain River stones",
+        "description": "Clear, shallow water runs over a bed of rounded stones carried down from the hills.",
+        "image": "assets/images/thing_jaflong_stones.jpg"
+      },
+      {
+        "name": "Meghalaya hills",
+        "description": "The green hills of India rise straight up behind the river.",
+        "image": "assets/images/jaflong_2.jpg"
+      },
+      {
+        "name": "Tea gardens",
+        "description": "Neat rows of tea bushes cover the slopes near Jaflong.",
+        "image": "assets/images/jaflong_1.jpg"
+      }
     ],
     "bestTime": "October to March for clear water, the monsoon for greenery",
     "howToGo": "Take a bus or hire a car from Sylhet city.",

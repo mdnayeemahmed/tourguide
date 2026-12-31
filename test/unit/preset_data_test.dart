@@ -25,9 +25,22 @@ void main() {
     }
   });
 
+  test('every spot has things to visit, each with a description', () async {
+    for (final spot in await repository.getSpots()) {
+      expect(spot.thingsToVisit, isNotEmpty, reason: spot.id);
+      for (final thing in spot.thingsToVisit) {
+        expect(thing.name.trim(), isNotEmpty, reason: spot.id);
+        expect(thing.description.trim(), isNotEmpty, reason: thing.name);
+      }
+    }
+  });
+
   test('every photo exists and is at most 300 KB', () async {
     final paths = [
-      for (final spot in await repository.getSpots()) ...spot.images,
+      for (final spot in await repository.getSpots()) ...[
+        ...spot.images,
+        for (final thing in spot.thingsToVisit) thing.image,
+      ],
       for (final tour in await repository.getTours()) tour.coverImage,
     ];
     for (final path in paths) {

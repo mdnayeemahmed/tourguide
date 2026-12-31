@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'thing_to_visit.dart';
+
 @immutable
 class TouristSpot {
   const TouristSpot({
@@ -43,7 +45,11 @@ class TouristSpot {
       description: description,
       images: images,
       aliases: _stringList(json['aliases']),
-      thingsToVisit: _stringList(json['thingsToVisit']),
+      thingsToVisit: List.unmodifiable(
+        (json['thingsToVisit'] as List<dynamic>? ?? const [])
+            .cast<Map<String, dynamic>>()
+            .map(ThingToVisit.fromJson),
+      ),
       bestTime: _optionalText(json['bestTime']),
       howToGo: _optionalText(json['howToGo']),
       entryFee: _optionalText(json['entryFee']),
@@ -64,7 +70,7 @@ class TouristSpot {
 
   /// Asset paths. Never empty; the first one is the cover.
   final List<String> images;
-  final List<String> thingsToVisit;
+  final List<ThingToVisit> thingsToVisit;
   final String? bestTime;
   final String? howToGo;
   final String? entryFee;

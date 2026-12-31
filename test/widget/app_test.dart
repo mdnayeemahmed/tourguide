@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tourguide/app/app.dart';
+import 'package:tourguide/features/spots/data/models/thing_to_visit.dart';
 import 'package:tourguide/features/spots/data/models/tour.dart';
 import 'package:tourguide/features/spots/presentation/screens/details_screen.dart';
 import 'package:tourguide/features/spots/presentation/widgets/area_tile.dart';
@@ -21,6 +22,13 @@ void main() {
           'nilgiri',
           name: 'Nilgiri',
           area: 'Bandarban',
+          thingsToVisit: const [
+            ThingToVisit(
+              name: 'Sunrise viewpoint',
+              description: 'Clouds fill the valley at dawn.',
+              image: 'assets/images/missing.jpg',
+            ),
+          ],
           isFamous: true,
         ),
         buildSpot('ratargul', name: 'Ratargul Swamp Forest'),
@@ -223,6 +231,22 @@ void main() {
     await tester.tap(find.text('Boga Lake'));
     await tester.pumpAndSettle();
     expect(find.text('About boga'), findsOneWidget);
+  });
+
+  testWidgets('a thing to visit opens its photo and details', (tester) async {
+    await openApp(tester);
+    await tester.tap(find.text('Nilgiri'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sunrise viewpoint'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.text('Clouds fill the valley at dawn.'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Details links to the other spots in the area', (tester) async {

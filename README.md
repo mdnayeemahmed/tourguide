@@ -4,9 +4,9 @@ A Flutter app for finding tourist spots in Bangladesh by name or area, reading
 the details and bookmarking the ones you want to visit. All content ships inside
 the app, so it works without internet.
 
-| Home | Grid view | Search | Details | Tour | Bookmarks |
-|---|---|---|---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Grid view](docs/screenshots/grid.png) | ![Search](docs/screenshots/search.png) | ![Details](docs/screenshots/details.png) | ![Tour](docs/screenshots/tour.png) | ![Bookmarks](docs/screenshots/bookmarks.png) |
+| Home | Grid view | Search | Details | What to visit here | Tour | Bookmarks |
+|---|---|---|---|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Grid view](docs/screenshots/grid.png) | ![Search](docs/screenshots/search.png) | ![Details](docs/screenshots/details.png) | ![What to visit here](docs/screenshots/things_to_visit.png) | ![Tour](docs/screenshots/tour.png) | ![Bookmarks](docs/screenshots/bookmarks.png) |
 
 ## Features
 
@@ -28,7 +28,8 @@ the app, so it works without internet.
 - **Photo gallery:** swipe through the photos of a spot.
 - **Visiting information:** description, best time to visit, how to get there
   and entry fee. Anything unknown is hidden instead of shown empty.
-- **What to visit here:** the things to see or do at the spot.
+- **What to visit here:** the things to see or do at the spot, each with its own
+  photo and description. Tap one for a larger view.
 - **More to visit in the area:** the other spots nearby, each opening its own
   details.
 - **Open in map:** always at the bottom of the screen, and opens the location in
@@ -161,3 +162,15 @@ app, and those versions keep the licence of the original.
 | `ratargul_2.jpg` | [Ratargul-02](https://commons.wikimedia.org/wiki/File:Ratargul-02.jpg) | Abdulmominbd | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `jaflong_1.jpg` | [Jaflong Sylhet](https://commons.wikimedia.org/wiki/File:Jaflong_Sylhet.jpg) | Abdul Momin | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `jaflong_2.jpg` | [Jaflong Boat View 2](https://commons.wikimedia.org/wiki/File:Jaflong_Boat_View_2.jpg) | Russell Khan Akteruzzaman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_keokradong.jpg` | [Keokradong, Ruma, Bandarban, Bangladesh](https://commons.wikimedia.org/wiki/File:Keokradong,_Ruma,_Bandarban,_Bangladesh.jpg) | Shamim2838 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_kolatoli.jpg` | [Coxbazar](https://commons.wikimedia.org/wiki/File:Coxbazar.jpg) | Farhan7662 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_marine_drive.jpg` | [Marine drive, Cox's Bazar](https://commons.wikimedia.org/wiki/File:Marine_drive,_Cox%27s_Bazar.jpg) | Masum-al-Hasan Rocky | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_inani_stones.jpg` | [Coral rocks, Inani Beach](https://commons.wikimedia.org/wiki/File:Coral_rocks,_Inani_Beach.jpg) | Mp3moment | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_chera_dwip.jpg` | [Chera Dip 01](https://commons.wikimedia.org/wiki/File:Chera_Dip_01.jpg) | Muminur Rahman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_martin_sunrise.jpg` | [Sunrise on St. Martin Island, Chittagong, Bangladesh](https://commons.wikimedia.org/wiki/File:Sunrise_on_St._Martin_Island,_Chittagong,_Bangladesh.jpg) | Tahmid Munaz from Sydney, Australia | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `thing_sajek_helipad.jpg` | [Helipad, Sajek Valley 06](https://commons.wikimedia.org/wiki/File:Helipad,_Sajek_Valley_06.jpg) | Masum-al-Hasan Rocky | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_konglak.jpg` | [Konglak Hill 3 at Sajek;Rangamati;Bangladesh](https://commons.wikimedia.org/wiki/File:Konglak_Hill_3_at_Sajek;Rangamati;Bangladesh.jpg) | ইয়াছিন আরফাত মাক্কী | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_shuvolong.jpg` | [Kaptai lake (shuvolang)](https://commons.wikimedia.org/wiki/File:Kaptai_lake_%28shuvolang%29.jpg) | Salma Saba | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_hanging_bridge.jpg` | [Hanging Bridge at Kaptai Lake (1)](https://commons.wikimedia.org/wiki/File:Hanging_Bridge_at_Kaptai_Lake_%281%29.jpg) | Moheen Reeyad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_ratargul_boat.jpg` | [Boat journey in ratargul swamp forest Sylhet, Bangladesh](https://commons.wikimedia.org/wiki/File:Boat_journey_in_ratargul_swamp_forest_Sylhet,_Bangladesh.jpg) | MoonlitFrames | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `thing_jaflong_stones.jpg` | [Stone of Jaflong](https://commons.wikimedia.org/wiki/File:Stone_of_Jaflong.jpg) | Mahjuja Islam | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
