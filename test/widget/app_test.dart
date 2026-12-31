@@ -1,0 +1,198 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tourguide/app/app.dart';
+import 'package:tourguide/features/spots/data/models/tour.dart';
+import 'package:tourguide/features/spots/presentation/screens/details_screen.dart';
+import 'package:tourguide/features/spots/presentation/widgets/spot_card.dart';
+
+import '../helpers/test_data.dart';
+
+void main() {
+  late FakeSpotRepository spots;
+  late FakePreferencesRepository storage;
+
+  setUp(() {
+    storage = FakePreferencesRepository();
+    spots = FakeSpotRepository(
+      spots: [
+        buildSpot('boga', name: 'Boga Lake', area: 'Bandarban'),
+        buildSpot(
+          'nilgiri',
+          name: 'Nilgiri',
+          area: 'Bandarban',
+          isFamous: true,
+        ),
+        buildSpot('ratargul', name: 'Ratargul Swamp Forest'),
+      ],
+      tours: const [
+        Tour(
+          id: 'hills',
+          title: 'Bandarban hills',
+          days: 3,
+          coverImage: 'assets/images/missing.jpg',
+          spotIds: ['nilgiri', 'boga'],
+        ),
+      ],
+    );
+  });
+
+  Future<void> openApp(WidgetTester tester, {Size? size}) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size ?? const Size(400, 1400);
+    addTearDown(tester.view.reset);
+    // A new key gives fresh providers, like closing and reopening the app.
+    await tester.pumpWidget(
+      App(
+        key: UniqueKey(),
+        spotRepository: spots,
+        preferencesRepository: storage,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Finder bookmarkIcon(String name) => find.byTooltip('Bookmark $name');
+  Finder removeIcon(String name) =>
+      find.byTooltip('Remove $name from bookmarks');
+
+  testWidgets('searching an area lists its famous spots first', (tester) async {
+    await openApp(tester);
+    await tester.enterText(find.byType(TextField), 'bandarban');
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 spots found'), findsOneWidget);
+    final nilgiri = tester.getTopLeft(find.text('Nilgiri')).dy;
+    final boga = tester.getTopLeft(find.text('Boga Lake')).dy;
+    expect(nilgiri, lessThan(boga));
+  });
+
+  testWidgets('no match shows a message, and the button clears the search', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.enterText(find.byType(TextField), 'Paris');
+    await tester.pumpAndSettle();
+    expect(find.text('No spots found'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tourist spots'), findsOneWidget);
+    expect(find.text('Paris'), findsNothing);
+  });
+
+  testWidgets('bookmarking in Details updates Home and Bookmark', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.tap(find.text('Nilgiri'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DetailsScreen), findsOneWidget);
+    expect(find.text('About nilgiri'), findsOneWidget);
+
+    await tester.tap(bookmarkIcon('Nilgiri'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(removeIcon('Nilgiri'), findsOneWidget);
+
+    await tester.tap(find.text('Bookmark'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nilgiri'), findsOneWidget);
+    expect(find.text('Boga Lake'), findsNothing);
+  });
+
+  testWidgets('Undo restores a removed bookmark in its place', (tester) async {
+    storage.bookmarkedIds = ['boga', 'nilgiri', 'ratargul'];
+    await openApp(tester);
+    await tester.tap(find.text('Bookmark'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(removeIcon('Nilgiri'));
+    await tester.pumpAndSettle();
+    expect(storage.bookmarkedIds, ['boga', 'ratargul']);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nilgiri'), findsOneWidget);
+    expect(storage.bookmarkedIds, ['boga', 'nilgiri', 'ratargul']);
+  });
+
+  testWidgets('the Undo message goes away by itself', (tester) async {
+    storage.bookmarkedIds = ['boga'];
+    await openApp(tester);
+    await tester.tap(find.text('Bookmark'));
+    await tester.pumpAndSettle();
+    await tester.tap(removeIcon('Boga Lake'));
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsNothing);
+  });
+
+  testWidgets('empty Bookmark page leads back to Home', (tester) async {
+    await openApp(tester);
+    await tester.tap(find.text('Bookmark'));
+    await tester.pumpAndSettle();
+    expect(find.text('No bookmarks yet'), findsOneWidget);
+
+    await tester.tap(find.text('Back to Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Bangladesh'), findsOneWidget);
+  });
+
+  testWidgets('bookmarks and the grid choice remain after reopening', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.tap(bookmarkIcon('Boga Lake'));
+    await tester.tap(find.byTooltip('Show as grid'));
+    await tester.pumpAndSettle();
+
+    await openApp(tester);
+    expect(find.byType(SpotGridCard), findsWidgets);
+    expect(find.byType(SpotListCard), findsNothing);
+    expect(removeIcon('Boga Lake'), findsOneWidget);
+  });
+
+  testWidgets('a tour lists its spots in order and opens one', (tester) async {
+    await openApp(tester);
+    await tester.tap(find.text('Bandarban hills'));
+    await tester.pumpAndSettle();
+    final first = tester.getTopLeft(find.text('Nilgiri')).dy;
+    final second = tester.getTopLeft(find.text('Boga Lake')).dy;
+    expect(first, lessThan(second));
+
+    await tester.tap(find.text('Boga Lake'));
+    await tester.pumpAndSettle();
+    expect(find.text('About boga'), findsOneWidget);
+  });
+
+  testWidgets('missing optional fields show no empty labels', (tester) async {
+    await openApp(tester);
+    await tester.tap(find.text('Boga Lake'));
+    await tester.pumpAndSettle();
+
+    for (final label in [
+      'Best time to visit',
+      'How to get there',
+      'Entry fee',
+      'What to visit here',
+      'Open in map',
+    ]) {
+      expect(find.text(label), findsNothing, reason: label);
+    }
+  });
+
+  testWidgets('a failed load shows Retry, which recovers', (tester) async {
+    spots.shouldFail = true;
+    await openApp(tester);
+    expect(find.text('Something went wrong'), findsOneWidget);
+
+    spots.shouldFail = false;
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Bangladesh'), findsOneWidget);
+  });
+}
