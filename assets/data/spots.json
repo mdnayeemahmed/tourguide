@@ -1,0 +1,292 @@
+[
+  {
+    "id": "nilgiri",
+    "name": "Nilgiri",
+    "area": "Bandarban",
+    "aliases": [
+      "bandorbon",
+      "bandarbon",
+      "bandorban",
+      "nilgiri hills",
+      "neelgiri"
+    ],
+    "description": "A hilltop viewpoint on the Bandarban–Thanchi road, known for clouds that drift below the summit at sunrise. On clear days the hills roll away in every direction.",
+    "images": [
+      "assets/images/nilgiri_1.jpg",
+      "assets/images/nilgiri_2.jpg",
+      "assets/images/nilgiri_3.jpg"
+    ],
+    "thingsToVisit": [
+      "Sunrise viewpoint",
+      "Sea of clouds in the early morning",
+      "The winding Bandarban–Thanchi road"
+    ],
+    "bestTime": "October to March for clear views, the rainy season for clouds",
+    "howToGo": "Hire a jeep from Bandarban town along the Thanchi road.",
+    "entryFee": "Tickets are sold at the gate. Parking is charged separately.",
+    "latitude": 21.9119,
+    "longitude": 92.3255,
+    "isFamous": true,
+    "isFeatured": true
+  },
+  {
+    "id": "nilachal",
+    "name": "Nilachal",
+    "area": "Bandarban",
+    "aliases": [
+      "bandorbon",
+      "bandarbon",
+      "bandorban",
+      "nilachol",
+      "neelachal"
+    ],
+    "description": "A viewpoint a short drive from Bandarban town, looking over the town and the hills around it. It is one of the easiest places in the district to watch the sunset.",
+    "images": [
+      "assets/images/nilachal_1.jpg",
+      "assets/images/nilachal_2.jpg",
+      "assets/images/nilachal_3.jpg"
+    ],
+    "thingsToVisit": [
+      "Sunset viewpoint",
+      "View over Bandarban town",
+      "Morning mist in the valley"
+    ],
+    "bestTime": "October to March",
+    "howToGo": "Take an auto-rickshaw or jeep from Bandarban town. It is only a few kilometres away.",
+    "entryFee": "A small entry fee is paid at the gate.",
+    "latitude": 22.1667,
+    "longitude": 92.2119,
+    "isFamous": true,
+    "isFeatured": false
+  },
+  {
+    "id": "boga_lake",
+    "name": "Boga Lake",
+    "area": "Bandarban",
+    "aliases": [
+      "bandorbon",
+      "bandarbon",
+      "bandorban",
+      "bogakain lake",
+      "baga lake"
+    ],
+    "description": "A quiet natural lake high in the hills of Ruma. A village stands beside it, and trekkers often stop here on the way to Keokradong.",
+    "images": [
+      "assets/images/boga_lake_1.jpg",
+      "assets/images/boga_lake_2.jpg"
+    ],
+    "thingsToVisit": [
+      "The lake at dawn",
+      "The hill village on the shore",
+      "Trek towards Keokradong"
+    ],
+    "bestTime": "November to February, when the trails are dry",
+    "howToGo": "Travel from Bandarban to Ruma, then continue by jeep or on foot with a registered local guide. Check the current travel permissions before you go.",
+    "entryFee": null,
+    "latitude": 21.9803,
+    "longitude": 92.4701,
+    "isFamous": false,
+    "isFeatured": false
+  },
+  {
+    "id": "coxs_bazar_beach",
+    "name": "Cox’s Bazar Beach",
+    "area": "Cox’s Bazar",
+    "aliases": [
+      "cox bazar",
+      "coxs bazaar",
+      "kox bazar"
+    ],
+    "description": "One of the longest natural sea beaches in the world, with about 120 km of sand along the Bay of Bengal. The town behind it has hotels and seafood for every budget.",
+    "images": [
+      "assets/images/coxs_bazar_beach_1.jpg",
+      "assets/images/coxs_bazar_beach_2.jpg"
+    ],
+    "thingsToVisit": [
+      "Sunset at Laboni Point",
+      "Sugandha and Kolatoli beaches",
+      "Marine Drive along the coast",
+      "Fresh seafood"
+    ],
+    "bestTime": "November to March",
+    "howToGo": "Fly or take a direct train from Dhaka, or travel by overnight bus.",
+    "entryFee": "Free",
+    "latitude": 21.4143,
+    "longitude": 91.9832,
+    "isFamous": true,
+    "isFeatured": true
+  },
+  {
+    "id": "inani_beach",
+    "name": "Inani Beach",
+    "area": "Cox’s Bazar",
+    "aliases": [
+      "cox bazar",
+      "coxs bazaar",
+      "kox bazar",
+      "enani",
+      "inany"
+    ],
+    "description": "A calmer beach south of Cox’s Bazar town, known for the coral stones that appear along the shore at low tide.",
+    "images": [
+      "assets/images/inani_beach_1.jpg",
+      "assets/images/inani_beach_2.jpg"
+    ],
+    "thingsToVisit": [
+      "Coral stones at low tide",
+      "Quiet walks away from the crowds",
+      "Marine Drive on the way"
+    ],
+    "bestTime": "November to March, at low tide",
+    "howToGo": "Take an auto-rickshaw or jeep south from Cox’s Bazar along Marine Drive.",
+    "entryFee": null,
+    "latitude": 21.185,
+    "longitude": 92.048,
+    "isFamous": false,
+    "isFeatured": false
+  },
+  {
+    "id": "saint_martins",
+    "name": "Saint Martin’s Island",
+    "area": "Cox’s Bazar",
+    "aliases": [
+      "cox bazar",
+      "coxs bazaar",
+      "kox bazar",
+      "st martin",
+      "narikel jinjira"
+    ],
+    "description": "A small coral island in the Bay of Bengal, at the southern tip of Bangladesh. It has clear water, coconut palms and a slow pace of life.",
+    "images": [
+      "assets/images/saint_martins_1.jpg",
+      "assets/images/saint_martins_2.jpg"
+    ],
+    "thingsToVisit": [
+      "Chera Dwip at low tide",
+      "Coral and clear blue water",
+      "Sunrise and sunset from the same island",
+      "Fresh coconut and seafood"
+    ],
+    "bestTime": "Winter, when the passenger ships run",
+    "howToGo": "Travel by passenger ship. Visitor numbers and overnight stays are limited to protect the island, so check the current rules and book ahead.",
+    "entryFee": null,
+    "latitude": 20.6131,
+    "longitude": 92.3267,
+    "isFamous": true,
+    "isFeatured": true
+  },
+  {
+    "id": "sajek_valley",
+    "name": "Sajek Valley",
+    "area": "Rangamati",
+    "aliases": [
+      "rangamaty",
+      "rangamathi",
+      "shajek",
+      "sazek"
+    ],
+    "description": "A ridge-top settlement in the hills of Rangamati, close to the Indian border. Clouds often fill the valleys on both sides of the road in the morning.",
+    "images": [
+      "assets/images/sajek_valley_1.jpg",
+      "assets/images/sajek_valley_2.jpg",
+      "assets/images/sajek_valley_3.jpg"
+    ],
+    "thingsToVisit": [
+      "Sunrise from the helipad",
+      "Konglak Hill",
+      "Ruilui Para village",
+      "Clouds in the valley"
+    ],
+    "bestTime": "September to February",
+    "howToGo": "Travel to Khagrachhari, then take a jeep through Dighinala. Vehicles go up together at set times with a security escort.",
+    "entryFee": null,
+    "latitude": 23.3817,
+    "longitude": 92.2938,
+    "isFamous": true,
+    "isFeatured": true
+  },
+  {
+    "id": "kaptai_lake",
+    "name": "Kaptai Lake",
+    "area": "Rangamati",
+    "aliases": [
+      "rangamaty",
+      "rangamathi",
+      "kaptay lake"
+    ],
+    "description": "The largest man-made lake in Bangladesh, created by the Kaptai Dam. Boats cross between green hills, islands and small villages.",
+    "images": [
+      "assets/images/kaptai_lake_1.jpg",
+      "assets/images/kaptai_lake_2.jpg"
+    ],
+    "thingsToVisit": [
+      "Boat ride across the lake",
+      "Shuvolong waterfall",
+      "The hanging bridge in Rangamati"
+    ],
+    "bestTime": "September to January, when the water is high",
+    "howToGo": "Take a bus from Chattogram to Rangamati, then hire a boat from the town.",
+    "entryFee": null,
+    "latitude": 22.4958,
+    "longitude": 92.2292,
+    "isFamous": false,
+    "isFeatured": false
+  },
+  {
+    "id": "ratargul",
+    "name": "Ratargul Swamp Forest",
+    "area": "Sylhet",
+    "aliases": [
+      "silet",
+      "shylet",
+      "ratargool",
+      "rataragul"
+    ],
+    "description": "A freshwater swamp forest near Sylhet. In the monsoon the trees stand deep in water, and small boats pass quietly between them.",
+    "images": [
+      "assets/images/ratargul_1.jpg",
+      "assets/images/ratargul_2.jpg"
+    ],
+    "thingsToVisit": [
+      "Boat ride through the flooded trees",
+      "Birds and other wildlife",
+      "Reflections on still water"
+    ],
+    "bestTime": "July to October, when the forest is flooded",
+    "howToGo": "Take an auto-rickshaw from Sylhet to the boat landing, then hire a small boat.",
+    "entryFee": "Paid at the boat landing. The boat costs extra, and fees differ by visitor type.",
+    "latitude": 25.0121,
+    "longitude": 91.9229,
+    "isFamous": true,
+    "isFeatured": false
+  },
+  {
+    "id": "jaflong",
+    "name": "Jaflong",
+    "area": "Sylhet",
+    "aliases": [
+      "silet",
+      "shylet",
+      "zaflong",
+      "jaflang"
+    ],
+    "description": "A riverside area at the foot of the Meghalaya hills, known for clear water, rounded stones and nearby tea gardens.",
+    "images": [
+      "assets/images/jaflong_1.jpg",
+      "assets/images/jaflong_2.jpg"
+    ],
+    "thingsToVisit": [
+      "The stony bed of the Piyain River",
+      "Views of the Meghalaya hills",
+      "Tea gardens nearby",
+      "Boat ride to the zero point"
+    ],
+    "bestTime": "October to March for clear water, the monsoon for greenery",
+    "howToGo": "Take a bus or hire a car from Sylhet city.",
+    "entryFee": null,
+    "latitude": 25.1634,
+    "longitude": 92.0175,
+    "isFamous": true,
+    "isFeatured": false
+  }
+]

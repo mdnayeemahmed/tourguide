@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bandarban_hills",
+    "title": "Bandarban hills",
+    "days": 3,
+    "coverImage": "assets/images/nilachal_2.jpg",
+    "spotIds": [
+      "nilachal",
+      "nilgiri",
+      "boga_lake"
+    ]
+  },
+  {
+    "id": "coxs_bazar_coast",
+    "title": "Cox’s Bazar coast",
+    "days": 3,
+    "coverImage": "assets/images/coxs_bazar_beach_2.jpg",
+    "spotIds": [
+      "coxs_bazar_beach",
+      "inani_beach",
+      "saint_martins"
+    ]
+  },
+  {
+    "id": "sylhet_nature",
+    "title": "Sylhet nature",
+    "days": 2,
+    "coverImage": "assets/images/jaflong_1.jpg",
+    "spotIds": [
+      "ratargul",
+      "jaflong"
+    ]
+  }
+]
