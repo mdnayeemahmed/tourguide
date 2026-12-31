@@ -10,13 +10,44 @@ the app, so it works without internet.
 
 ## Features
 
-- Search by spot, area or another spelling ("bandorbon" finds Bandarban), with
-  famous spots first
-- Suggested tours, and a What to visit row
-- List and two-column grid, with the choice remembered
-- Details with a photo gallery, visiting information and a map button
-- Bookmarks saved on the phone, newest first, with Undo
-- Light and dark theme, following the phone
+**Home**
+- **Search:** filters the tourist spots while you type, by name, area or another
+  spelling. "Bandarban" and "bandorbon" give the same results, and case, spaces
+  and punctuation are ignored. The search bar stays on screen while scrolling.
+- **Famous spots first:** searching an area lists its best-known spots at the top.
+  They carry a star on their card.
+- **Area tiles:** one tap lists the spots of an area.
+- **Tours:** suggested trips with their length. Opening one lists its spots in
+  visiting order.
+- **What to visit:** a short row of featured spots.
+- **List and grid view:** one button switches the layout, also on the Bookmark
+  page, and the choice is remembered after a restart.
+- **No results:** a clear message with a button to reset the search.
+
+**Details**
+- **Photo gallery:** swipe through the photos of a spot.
+- **Visiting information:** description, best time to visit, how to get there
+  and entry fee. Anything unknown is hidden instead of shown empty.
+- **What to visit here:** the things to see or do at the spot.
+- **Open in map:** always at the bottom of the screen, and opens the location in
+  the phone's map app.
+
+**Bookmarks**
+- **Always in reach:** a button beside the search bar opens the page and shows how
+  many spots are saved. It replaces the bottom navigation bar of the original
+  plan, leaving more room for photos.
+- **One tap to save:** the icon updates on every screen at once.
+- **Saved on the phone:** bookmarks remain after closing the app, newest first.
+- **Undo:** a removed bookmark can be put back in its old place.
+
+**Everywhere**
+- **Branded start:** a native splash screen and launcher icon.
+- **Works offline:** all content is inside the app. Only the map needs internet.
+- **Light and dark theme:** follows the phone's setting.
+- **Accessible:** labelled icon buttons, 48 px tap areas, and layouts tested from
+  320 px wide with double-size text.
+- **Error handling:** a Retry button if the data cannot load, and a placeholder
+  if a photo cannot.
 
 ## How to run
 
@@ -58,10 +89,10 @@ lib/
       presentation/       SpotProvider, ViewModeProvider,
                           Home, Details and Tour screens, cards
     bookmarks/
-      presentation/       BookmarkProvider, Bookmark screen
+      presentation/       BookmarkProvider, Bookmark screen, button
     shared/
       data/               PreferencesRepository
-      presentation/       Bottom navigation, empty state, image, snack bar
+      presentation/       Empty state, image, snack bar
 assets/
   data/                   spots.json, tours.json
   images/
@@ -88,7 +119,6 @@ widget**. Widgets never read files or preferences themselves.
 | `SpotProvider` | Spots, tours, search text, loading and error state |
 | `BookmarkProvider` | Bookmarked spot ids, newest first |
 | `ViewModeProvider` | List or grid |
-| `MainNavProvider` | Selected bottom tab, so the empty Bookmark page can open Home |
 
 ## Packages
 
