@@ -1,0 +1,70 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../../shared/presentation/providers/main_nav_provider.dart';
+import '../../../shared/presentation/widgets/empty_state.dart';
+import '../../../shared/presentation/widgets/snack_bar_message.dart';
+import '../../../spots/data/models/tourist_spot.dart';
+import '../../../spots/presentation/widgets/section_header.dart';
+import '../../../spots/presentation/widgets/spot_data_view.dart';
+import '../../../spots/presentation/widgets/spot_list_grid.dart';
+import '../../../spots/presentation/widgets/view_mode_button.dart';
+import '../providers/bookmark_provider.dart';
+
+class BookmarkScreen extends StatelessWidget {
+  const BookmarkScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final bookmarkedIds = context.watch<BookmarkProvider>().bookmarkedIds;
+
+    return SafeArea(
+      bottom: false,
+      child: SpotDataView(
+        builder: (context, provider) {
+          final spots = provider.spotsByIds(bookmarkedIds);
+
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: SectionHeader(
+                  title: 'Bookmarks',
+                  trailing: spots.isEmpty ? null : const ViewModeButton(),
+                ),
+              ),
+              if (spots.isEmpty)
+                SliverEmptyState(
+                  icon: Icons.bookmark_outline,
+                  title: 'No bookmarks yet',
+                  message: 'Tap the bookmark icon on a spot to save it here.',
+                  actionLabel: 'Back to Home',
+                  onAction: context.read<MainNavProvider>().backToHome,
+                )
+              else
+                SpotListGrid(
+                  spots: spots,
+                  onBookmarkTap: (spot) => _removeWithUndo(context, spot),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  void _removeWithUndo(BuildContext context, TouristSpot spot) {
+    // Read now: this screen may be gone by the time Undo is tapped.
+    final provider = context.read<BookmarkProvider>();
+    final index = provider.bookmarkedIds.indexOf(spot.id);
+    provider.toggle(spot.id);
+
+    showSnackBarMessage(
+      context,
+      '${spot.name} removed',
+      action: SnackBarAction(
+        label: 'Undo',
+        onPressed: () => provider.restore(spot.id, index),
+      ),
+    );
+  }
+}
