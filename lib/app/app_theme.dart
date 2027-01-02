@@ -52,6 +52,10 @@ abstract final class AppTheme {
           side: BorderSide(color: colors.outlineVariant),
         ),
       ),
+      // The default on Android takes 450 ms, which makes every tap feel slow.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {TargetPlatform.android: ZoomPageTransitionsBuilder()},
+      ),
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
       ),

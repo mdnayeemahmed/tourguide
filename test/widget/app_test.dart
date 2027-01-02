@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tourguide/app/app.dart';
@@ -110,6 +111,38 @@ void main() {
       expect(tester.state(find.byType(EditableText)), same(field));
       expect(tester.testTextInput.hasAnyClients, isTrue);
     }
+  });
+
+  testWidgets('Back clears the search before it leaves the app', (
+    tester,
+  ) async {
+    var exits = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') exits++;
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await openApp(tester);
+    await tester.tap(find.widgetWithText(AreaTile, 'Bandarban'));
+    await tester.pumpAndSettle();
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(exits, 0);
+    expect(find.text('Tourist spots'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Bandarban'), findsNothing);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(exits, 1);
   });
 
   testWidgets('search stays in reach at the end of the page', (tester) async {

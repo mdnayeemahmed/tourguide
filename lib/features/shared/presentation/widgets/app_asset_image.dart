@@ -9,6 +9,7 @@ class AppAssetImage extends StatelessWidget {
     super.key,
     required this.decodeWidth,
     this.semanticLabel,
+    this.placeholderColor,
   });
 
   final String path;
@@ -20,8 +21,14 @@ class AppAssetImage extends StatelessWidget {
   /// Leave null when the photo sits next to its own title.
   final String? semanticLabel;
 
+  /// Shown until the photo is decoded, or when it is missing. Give a dark one
+  /// when white text lies on the photo.
+  final Color? placeholderColor;
+
   @override
   Widget build(BuildContext context) {
+    final placeholderColor =
+        this.placeholderColor ?? context.colors.surfaceContainerHighest;
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
 
     return Image.asset(
@@ -30,8 +37,12 @@ class AppAssetImage extends StatelessWidget {
       cacheWidth: (decodeWidth * pixelRatio).round(),
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
+      frameBuilder: (context, child, frame, wasLoadedAtOnce) =>
+          frame != null || wasLoadedAtOnce
+          ? child
+          : ColoredBox(color: placeholderColor, child: child),
       errorBuilder: (context, _, _) => ColoredBox(
-        color: context.colors.surfaceContainerHighest,
+        color: placeholderColor,
         child: Center(
           child: Icon(
             Icons.landscape_outlined,

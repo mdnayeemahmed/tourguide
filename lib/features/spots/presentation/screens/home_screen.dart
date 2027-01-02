@@ -51,22 +51,34 @@ class _HomeScreenState extends State<HomeScreen> {
   void _clearSearch() {
     _searchController.clear();
     context.read<SpotProvider>().clearSearch();
+    _scrollController.jumpTo(0);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SpotDataView(
-        builder: (context, provider) => CustomScrollView(
-          controller: _scrollController,
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          slivers: [
-            _buildAppBar(context, isSearching: provider.isSearching),
-            if (provider.isSearching)
-              ..._buildSearchResults(provider)
-            else
-              ..._buildSections(provider),
-          ],
+    final hasSearchText = context.select<SpotProvider, bool>(
+      (provider) => provider.searchText.isNotEmpty,
+    );
+
+    return PopScope(
+      // Back leaves the search first, and only then the app.
+      canPop: !hasSearchText,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _clearSearch();
+      },
+      child: Scaffold(
+        body: SpotDataView(
+          builder: (context, provider) => CustomScrollView(
+            controller: _scrollController,
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            slivers: [
+              _buildAppBar(context, isSearching: provider.isSearching),
+              if (provider.isSearching)
+                ..._buildSearchResults(provider)
+              else
+                ..._buildSections(provider),
+            ],
+          ),
         ),
       ),
     );

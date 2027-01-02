@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/app_colors.dart';
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/app_asset_image.dart';
 
@@ -30,7 +31,13 @@ class PhotoCard extends StatelessWidget {
         onTap: onTap,
         child: Stack(
           children: [
-            Positioned.fill(child: AppAssetImage(image, decodeWidth: 400)),
+            Positioned.fill(
+              child: AppAssetImage(
+                image,
+                decodeWidth: 400,
+                placeholderColor: AppColors.appBarColor,
+              ),
+            ),
             const Positioned.fill(child: PhotoShade()),
             Container(
               constraints: BoxConstraints(minHeight: minHeight),

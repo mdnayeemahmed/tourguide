@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/app_colors.dart';
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/app_asset_image.dart';
 import 'photo_card.dart';
@@ -50,7 +51,11 @@ class PhotoAppBar extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              AppAssetImage(image, decodeWidth: MediaQuery.widthOf(context)),
+              AppAssetImage(
+                image,
+                decodeWidth: MediaQuery.widthOf(context),
+                placeholderColor: AppColors.appBarColor,
+              ),
               const PhotoShade(),
               Positioned(
                 left: 16,

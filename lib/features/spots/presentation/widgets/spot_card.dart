@@ -11,6 +11,10 @@ import 'bookmark_button.dart';
 /// White space around a photo inside its card.
 const double _photoInset = 8;
 
+/// One size for the list and the grid, so switching between them reuses the
+/// decoded photo instead of showing an empty box for a moment.
+const double _photoDecodeWidth = 280;
+
 /// A full-width row, used by the list view and the tour page.
 class SpotListCard extends StatelessWidget {
   const SpotListCard({
@@ -46,9 +50,11 @@ class SpotListCard extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 104),
                   child: Stack(
                     children: [
-                      // Photos are wider than this box, so decode them larger.
                       Positioned.fill(
-                        child: AppAssetImage(spot.coverImage, decodeWidth: 220),
+                        child: AppAssetImage(
+                          spot.coverImage,
+                          decodeWidth: _photoDecodeWidth,
+                        ),
                       ),
                       if (order case final order?)
                         Positioned(top: 8, left: 8, child: _OrderBadge(order)),
@@ -97,6 +103,7 @@ class SpotGridCard extends StatelessWidget {
   final VoidCallback? onBookmarkTap;
 
   static const double photoAspectRatio = 4 / 3;
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -119,7 +126,10 @@ class SpotGridCard extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      AppAssetImage(spot.coverImage, decodeWidth: 280),
+                      AppAssetImage(
+                        spot.coverImage,
+                        decodeWidth: _photoDecodeWidth,
+                      ),
                       Positioned(
                         top: 0,
                         right: 0,
