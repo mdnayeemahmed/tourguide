@@ -35,8 +35,14 @@ class SpotProvider extends ChangeNotifier {
   List<TouristSpot> get featuredSpots =>
       _spots.where((spot) => spot.isFeatured).toList();
 
-  /// Each area once, in file order.
-  List<String> get areas => {for (final spot in _spots) spot.area}.toList();
+  /// Each area with its number of spots, in file order.
+  Map<String, int> get areaCounts {
+    final counts = <String, int>{};
+    for (final spot in _spots) {
+      counts.update(spot.area, (count) => count + 1, ifAbsent: () => 1);
+    }
+    return counts;
+  }
 
   Future<void> loadData() async {
     _status = LoadStatus.loading;

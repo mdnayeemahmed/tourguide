@@ -49,3 +49,6 @@ app.*.map.json
 
 # Kotlin compiler session data
 /android/.kotlin/
+
+# Sent to reviewers, not stored here
+*.apk

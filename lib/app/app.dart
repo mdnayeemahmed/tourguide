@@ -7,6 +7,7 @@ import '../features/spots/data/repositories/spot_repository.dart';
 import '../features/spots/presentation/providers/spot_provider.dart';
 import '../features/spots/presentation/providers/view_mode_provider.dart';
 import '../features/spots/presentation/screens/home_screen.dart';
+import '../features/visited/presentation/providers/visited_provider.dart';
 import 'app_theme.dart';
 import 'routes.dart';
 
@@ -29,6 +30,9 @@ class App extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (_) => BookmarkProvider(preferencesRepository)..load(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => VisitedProvider(preferencesRepository)..load(),
         ),
         ChangeNotifierProvider(
           create: (_) => ViewModeProvider(preferencesRepository)..load(),

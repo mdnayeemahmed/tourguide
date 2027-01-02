@@ -10,6 +10,7 @@ class AppAssetImage extends StatelessWidget {
     required this.decodeWidth,
     this.semanticLabel,
     this.placeholderColor,
+    this.fit = BoxFit.cover,
   });
 
   final String path;
@@ -25,6 +26,8 @@ class AppAssetImage extends StatelessWidget {
   /// when white text lies on the photo.
   final Color? placeholderColor;
 
+  final BoxFit fit;
+
   @override
   Widget build(BuildContext context) {
     final placeholderColor =
@@ -33,7 +36,7 @@ class AppAssetImage extends StatelessWidget {
 
     return Image.asset(
       path,
-      fit: BoxFit.cover,
+      fit: fit,
       cacheWidth: (decodeWidth * pixelRatio).round(),
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,

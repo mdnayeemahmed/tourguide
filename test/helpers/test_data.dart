@@ -43,6 +43,7 @@ class FakeSpotRepository implements SpotRepository {
 /// provider or app acts like closing and reopening the app.
 class FakePreferencesRepository implements PreferencesRepository {
   List<String> bookmarkedIds = [];
+  List<String> visitedIds = [];
   bool isGrid = false;
 
   @override
@@ -51,6 +52,12 @@ class FakePreferencesRepository implements PreferencesRepository {
   @override
   Future<void> saveBookmarkedIds(List<String> ids) async =>
       bookmarkedIds = [...ids];
+
+  @override
+  Future<List<String>> getVisitedIds() async => [...visitedIds];
+
+  @override
+  Future<void> saveVisitedIds(List<String> ids) async => visitedIds = [...ids];
 
   @override
   Future<bool> isGridView() async => isGrid;

@@ -4,9 +4,15 @@ import '../../../../app/extensions/utils_extension.dart';
 
 /// A shortcut that lists the spots of one area.
 class AreaTile extends StatelessWidget {
-  const AreaTile({super.key, required this.area, required this.onTap});
+  const AreaTile({
+    super.key,
+    required this.area,
+    required this.spotCount,
+    required this.onTap,
+  });
 
   final String area;
+  final int spotCount;
   final VoidCallback onTap;
 
   /// Areas come from the data file, so a new one falls back to a plain pin.
@@ -25,7 +31,7 @@ class AreaTile extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
           child: Column(
-            spacing: 8,
+            spacing: 4,
             children: [
               Icon(
                 _icons[area] ?? Icons.place,
@@ -36,6 +42,12 @@ class AreaTile extends StatelessWidget {
                 area,
                 textAlign: TextAlign.center,
                 style: context.textTheme.labelLarge,
+              ),
+              Text(
+                spotCount == 1 ? '1 spot' : '$spotCount spots',
+                style: context.textTheme.bodySmall?.copyWith(
+                  color: context.colors.onSurfaceVariant,
+                ),
               ),
             ],
           ),

@@ -282,6 +282,50 @@ void main() {
     );
   });
 
+  testWidgets('marking a spot as visited updates Home and is remembered', (
+    tester,
+  ) async {
+    await openApp(tester);
+    expect(find.text('0 of 3 spots visited'), findsOneWidget);
+
+    await tester.tap(find.text('Nilgiri'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark as visited'));
+    await tester.pumpAndSettle();
+    expect(find.text('Visited'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 of 3 spots visited'), findsOneWidget);
+
+    await openApp(tester);
+    expect(find.text('1 of 3 spots visited'), findsOneWidget);
+  });
+
+  testWidgets('a photo opens full screen and zooms on double tap', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.tap(find.text('Nilgiri'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(200, 150));
+    await tester.pumpAndSettle();
+    expect(find.text('1 of 1'), findsOneWidget);
+
+    final viewer = tester.widget<InteractiveViewer>(
+      find.byType(InteractiveViewer),
+    );
+    double scale() =>
+        viewer.transformationController!.value.getMaxScaleOnAxis();
+    for (final expected in [2.5, 1.0]) {
+      await tester.tapAt(const Offset(200, 700));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tapAt(const Offset(200, 700));
+      await tester.pumpAndSettle();
+      expect(scale(), expected);
+    }
+  });
+
   testWidgets('Details links to the other spots in the area', (tester) async {
     await openApp(tester);
     await tester.tap(find.text('Nilgiri'));

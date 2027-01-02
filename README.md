@@ -31,7 +31,9 @@ Sylhet) and **3 suggested tours**.
   and punctuation are ignored. The search bar stays on screen while scrolling.
 - **Famous spots first:** searching an area lists its best-known spots at the top.
   They carry a star on their card.
-- **Area tiles:** one tap lists the spots of an area.
+- **Area tiles:** show how many spots an area has, and one tap lists them. Back
+  leaves the search first, and only then the app.
+- **Your journey:** a progress ring counts the spots you have visited.
 - **Tours:** suggested trips with their length. Opening one lists its spots in
   visiting order.
 - **What to visit:** a short row of featured spots.
@@ -41,7 +43,10 @@ Sylhet) and **3 suggested tours**.
 
 ### Details
 
-- **Photo gallery:** swipe through the photos of a spot.
+- **Photo gallery:** swipe through the photos of a spot. Tap one to see it on the
+  full screen, and pinch or double-tap to zoom.
+- **Mark as visited:** adds the spot to your journey and puts a tick on its card.
+- **Share:** sends the details and a map link through any app on the phone.
 - **Visiting information:** description, best time to visit, how to get there
   and entry fee. Anything unknown is hidden instead of shown empty.
 - **What to visit here:** the things to see or do at the spot, each with its own
@@ -101,11 +106,13 @@ lib/
   features/
     spots/
       data/               TouristSpot, ThingToVisit and Tour models,
-                          SpotRepository, map launcher
+                          SpotRepository, map launcher, sharing
       presentation/       SpotProvider, ViewModeProvider,
-                          Home, Details and Tour screens, cards
+                          Home, Details, Tour and Photo screens, cards
     bookmarks/
       presentation/       BookmarkProvider, Bookmark screen, button
+    visited/
+      presentation/       VisitedProvider, button, progress card
     shared/
       data/               PreferencesRepository
       presentation/       Empty state, image, snack bar
@@ -125,8 +132,8 @@ widget**. Widgets never read files or preferences themselves.
 
 ## Why Provider
 
-- The app has little state: the spots and search text, the bookmarks, and the
-  list/grid choice. A `ChangeNotifier` for each is enough, without the events
+- The app has little state: the spots and search text, the bookmarks, the visited
+  spots, and the list/grid choice. A `ChangeNotifier` for each is enough, without the events
   and states that Bloc would add.
 - One `BookmarkProvider` above `MaterialApp` means a bookmark changed in Details
   updates Home and Bookmark at once.
@@ -137,6 +144,7 @@ widget**. Widgets never read files or preferences themselves.
 |---|---|
 | `SpotProvider` | Spots, tours, search text, loading and error state |
 | `BookmarkProvider` | Bookmarked spot ids, newest first |
+| `VisitedProvider` | Ids of the visited spots |
 | `ViewModeProvider` | List or grid |
 
 ## Packages
@@ -144,8 +152,9 @@ widget**. Widgets never read files or preferences themselves.
 | Package | Used for |
 |---|---|
 | `provider` | State management |
-| `shared_preferences` | Saving bookmarks and the list/grid choice |
+| `shared_preferences` | Saving bookmarks, visited spots and the list/grid choice |
 | `url_launcher` | Opening the map app |
+| `share_plus` | The phone's share sheet |
 | `material_ui` | Flutter's Material widgets, which moved out of the SDK. `package:flutter/material.dart` is now deprecated |
 
 ## Tests
@@ -155,8 +164,9 @@ flutter analyze
 flutter test
 ```
 
-- **Unit tests:** search and ordering, bookmarks and Undo, the list/grid choice,
-  and the JSON files (every photo exists, every tour stop is a real spot).
+- **Unit tests:** search and ordering, bookmarks and Undo, visited spots,
+  sharing, the list/grid choice, and the JSON files (every photo exists, every
+  tour stop is a real spot).
 - **Widget tests:** the main user journeys, error and empty states, and layouts at
   320 px wide with double-size text.
 

@@ -10,13 +10,14 @@ Future<bool> openInMaps(TouristSpot spot) async {
   final label = Uri.encodeComponent(spot.name);
 
   return await _launch(Uri.parse('geo:$position?q=$position($label)')) ||
-      await _launch(
-        Uri.https('www.google.com', '/maps/search/', {
-          'api': '1',
-          'query': position,
-        }),
-      );
+      await _launch(googleMapsLink(spot));
 }
+
+Uri googleMapsLink(TouristSpot spot) => Uri.https(
+  'www.google.com',
+  '/maps/search/',
+  {'api': '1', 'query': '${spot.latitude},${spot.longitude}'},
+);
 
 Future<bool> _launch(Uri uri) async {
   try {

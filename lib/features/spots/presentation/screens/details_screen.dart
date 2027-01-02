@@ -1,10 +1,13 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/snack_bar_message.dart';
+import '../../../visited/presentation/widgets/visited_button.dart';
 import '../../data/map_launcher.dart';
 import '../../data/models/tourist_spot.dart';
+import '../../data/spot_sharer.dart';
 import '../providers/spot_provider.dart';
 import '../widgets/area_label.dart';
 import '../widgets/bookmark_button.dart';
@@ -88,6 +91,16 @@ class DetailsScreen extends StatelessWidget {
           onPressed: () => Navigator.maybePop(context),
         ),
       ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: GlassIconButton(
+            icon: Icons.share_outlined,
+            tooltip: 'Share',
+            onPressed: () => _share(context, spot),
+          ),
+        ),
+      ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(_edgeHeight),
         child: SizedBox(
@@ -119,6 +132,16 @@ class DetailsScreen extends StatelessWidget {
         background: PhotoGallery(spot: spot, bottomInset: _sheetHeight),
       ),
     );
+  }
+}
+
+Future<void> _share(BuildContext context, TouristSpot spot) async {
+  try {
+    await shareSpot(spot);
+  } on PlatformException {
+    if (context.mounted) {
+      showSnackBarMessage(context, 'This spot could not be shared');
+    }
   }
 }
 
@@ -182,6 +205,7 @@ class _SpotDetails extends StatelessWidget {
             AreaLabel(spot.area),
           ],
         ),
+        VisitedButton(spotId: spot.id),
         Text('Description', style: context.textTheme.titleLarge),
         Text(
           spot.description,

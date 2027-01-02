@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../app/app_colors.dart';
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/app_asset_image.dart';
+import '../../../visited/presentation/providers/visited_provider.dart';
 import '../../data/models/tourist_spot.dart';
 import '../screens/details_screen.dart';
 import 'area_label.dart';
@@ -162,6 +164,10 @@ class _SpotText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isVisited = context.select<VisitedProvider, bool>(
+      (provider) => provider.isVisited(spot.id),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -174,8 +180,16 @@ class _SpotText extends StatelessWidget {
           style: context.textTheme.titleMedium,
         ),
         Row(
+          spacing: 4,
           children: [
             Expanded(child: AreaLabel(spot.area)),
+            if (isVisited)
+              Icon(
+                Icons.check_circle,
+                size: 18,
+                color: context.colors.primary,
+                semanticLabel: 'Visited',
+              ),
             if (spot.isFamous)
               const Icon(
                 Icons.star,

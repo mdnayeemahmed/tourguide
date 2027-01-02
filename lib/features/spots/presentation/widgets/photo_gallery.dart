@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/extensions/utils_extension.dart';
 import '../../../shared/presentation/widgets/app_asset_image.dart';
 import '../../data/models/tourist_spot.dart';
+import '../screens/photo_screen.dart';
 
 class PhotoGallery extends StatefulWidget {
   const PhotoGallery({super.key, required this.spot, this.bottomInset = 0});
@@ -19,6 +20,16 @@ class PhotoGallery extends StatefulWidget {
 class _PhotoGalleryState extends State<PhotoGallery> {
   int _index = 0;
 
+  void _openFullScreen(int index) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => PhotoScreen(spot: widget.spot, initialIndex: index),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final images = widget.spot.images;
@@ -29,11 +40,18 @@ class _PhotoGalleryState extends State<PhotoGallery> {
         PageView.builder(
           itemCount: images.length,
           onPageChanged: (index) => setState(() => _index = index),
-          itemBuilder: (context, index) => AppAssetImage(
-            images[index],
-            decodeWidth: MediaQuery.widthOf(context),
-            semanticLabel:
-                '${widget.spot.name}, photo ${index + 1} of ${images.length}',
+          itemBuilder: (context, index) => Semantics(
+            button: true,
+            hint: 'Opens the full screen',
+            child: GestureDetector(
+              onTap: () => _openFullScreen(index),
+              child: AppAssetImage(
+                images[index],
+                decodeWidth: MediaQuery.widthOf(context),
+                semanticLabel:
+                    '${widget.spot.name}, photo ${index + 1} of ${images.length}',
+              ),
+            ),
           ),
         ),
         // Keeps the white status bar icons readable.
@@ -64,9 +82,15 @@ class _PhotoGalleryState extends State<PhotoGallery> {
                       horizontal: 12,
                       vertical: 4,
                     ),
-                    child: Text(
-                      '${_index + 1} / ${images.length}',
-                      style: context.textTheme.labelLarge,
+                    child: Row(
+                      spacing: 6,
+                      children: [
+                        const Icon(Icons.fullscreen, size: 18),
+                        Text(
+                          '${_index + 1} / ${images.length}',
+                          style: context.textTheme.labelLarge,
+                        ),
+                      ],
                     ),
                   ),
                 ),

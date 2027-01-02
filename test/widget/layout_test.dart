@@ -65,7 +65,8 @@ void main() {
             ),
             preferencesRepository: FakePreferencesRepository()
               ..isGrid = isGrid
-              ..bookmarkedIds = ['long', 'other'],
+              ..bookmarkedIds = ['long', 'other']
+              ..visitedIds = ['long'],
           ),
         );
         await tester.pumpAndSettle();

@@ -44,7 +44,16 @@ class BookmarkButton extends StatelessWidget {
             )
           : null,
       color: context.colors.primary,
-      icon: Icon(isBookmarked ? Icons.bookmark : Icons.bookmark_outline),
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        switchInCurve: Curves.easeOutBack,
+        transitionBuilder: (child, animation) =>
+            ScaleTransition(scale: animation, child: child),
+        child: Icon(
+          isBookmarked ? Icons.bookmark : Icons.bookmark_outline,
+          key: ValueKey(isBookmarked),
+        ),
+      ),
     );
   }
 }

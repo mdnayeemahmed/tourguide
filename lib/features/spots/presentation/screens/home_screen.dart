@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../app/asset_paths.dart';
 import '../../../bookmarks/presentation/widgets/bookmarks_button.dart';
 import '../../../shared/presentation/widgets/empty_state.dart';
+import '../../../visited/presentation/widgets/journey_card.dart';
 import '../providers/spot_provider.dart';
 import '../widgets/area_tile.dart';
 import '../widgets/horizontal_card_row.dart';
@@ -123,11 +124,17 @@ class _HomeScreenState extends State<HomeScreen> {
         child: HorizontalCardRow(
           cardWidth: 104,
           children: [
-            for (final area in provider.areas)
-              AreaTile(area: area, onTap: () => _showArea(area)),
+            for (final MapEntry(key: area, value: count)
+                in provider.areaCounts.entries)
+              AreaTile(
+                area: area,
+                spotCount: count,
+                onTap: () => _showArea(area),
+              ),
           ],
         ),
       ),
+      SliverToBoxAdapter(child: JourneyCard(spots: provider.spots)),
       const SliverToBoxAdapter(child: SectionHeader(title: 'Tours')),
       SliverToBoxAdapter(
         child: HorizontalCardRow(
