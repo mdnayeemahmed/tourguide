@@ -32,9 +32,7 @@ class JourneyCard extends StatelessWidget {
             child: Row(
               spacing: 16,
               children: [
-                _ProgressRing(
-                  value: spots.isEmpty ? 0 : visited / spots.length,
-                ),
+                Icon(Icons.hiking, size: 32, color: context.colors.primary),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,6 +41,29 @@ class JourneyCard extends StatelessWidget {
                       Text(
                         '$visited of ${spots.length} spots visited',
                         style: context.textTheme.titleMedium,
+                      ),
+                      Container(
+                        height: 6,
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        alignment: Alignment.centerLeft,
+                        decoration: BoxDecoration(
+                          color: context.colors.secondaryContainer,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: AnimatedFractionallySizedBox(
+                          duration: const Duration(milliseconds: 500),
+                          curve: Curves.easeOut,
+                          widthFactor: spots.isEmpty
+                              ? 0
+                              : visited / spots.length,
+                          heightFactor: 1,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: context.colors.primary,
+                              borderRadius: BorderRadius.circular(3),
+                            ),
+                          ),
+                        ),
                       ),
                       Text(
                         _message(visited),
@@ -56,39 +77,6 @@ class JourneyCard extends StatelessWidget {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ProgressRing extends StatelessWidget {
-  const _ProgressRing({required this.value});
-
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: 52,
-        child: TweenAnimationBuilder(
-          tween: Tween<double>(end: value),
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeOut,
-          builder: (_, value, child) => Stack(
-            fit: StackFit.expand,
-            children: [
-              CircularProgressIndicator(
-                value: value,
-                strokeWidth: 6,
-                strokeCap: StrokeCap.round,
-                backgroundColor: context.colors.secondaryContainer,
-              ),
-              child!,
-            ],
-          ),
-          child: Icon(Icons.hiking, color: context.colors.primary),
         ),
       ),
     );

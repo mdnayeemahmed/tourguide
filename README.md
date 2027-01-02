@@ -33,7 +33,7 @@ Sylhet) and **3 suggested tours**.
   They carry a star on their card.
 - **Area tiles:** show how many spots an area has, and one tap lists them. Back
   leaves the search first, and only then the app.
-- **Your journey:** a progress ring counts the spots you have visited.
+- **Your journey:** a progress bar counts the spots you have visited.
 - **Tours:** suggested trips with their length. Opening one lists its spots in
   visiting order.
 - **What to visit:** a short row of featured spots.
